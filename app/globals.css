@@ -62,9 +62,9 @@
   --color-world-polluted-accent: var(--world-polluted-accent);
 
   /* Fonts */
-  --font-sans: var(--font-plus-jakarta);
-  --font-mono: var(--font-inter);
-  --font-heading: var(--font-playfair);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   /* Premium Accents */
   --color-gold-accent: #C5A059;
@@ -289,8 +289,8 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "cv11", "ss01";
+    @apply bg-background text-foreground font-sans;
+
     overflow-x: hidden;
   }
 

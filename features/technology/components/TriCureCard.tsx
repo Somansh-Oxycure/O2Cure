@@ -160,13 +160,13 @@ export function TriCureCard({
       {/* Title & sub-description */}
       <h3
         className="relative mt-6 font-heading text-h3 text-foreground"
-        style={{ fontFamily: "var(--font-plus-jakarta)", fontWeight: 600, letterSpacing: "-0.02em" }}
+        style={{ fontFamily: "var(--font-poppins)", fontWeight: 600, letterSpacing: "-0.02em" }}
       >
         {layer.title}
       </h3>
       <p
         className="relative mt-1 text-sm text-muted-foreground"
-        style={{ fontFamily: "var(--font-plus-jakarta)", fontWeight: 400 }}
+        style={{ fontFamily: "var(--font-poppins)", fontWeight: 400 }}
       >
         {layer.description}
       </p>
@@ -178,7 +178,7 @@ export function TriCureCard({
             key={badge}
             className="inline-flex items-center rounded-md px-2 py-0.5"
             style={{
-              fontFamily: "var(--font-plus-jakarta)",
+              fontFamily: "var(--font-poppins)",
               fontWeight: 600,
               fontSize: "9pt",
               letterSpacing: "0.05em",
@@ -199,7 +199,7 @@ export function TriCureCard({
       <p
         className="relative mt-4 text-[10px] tracking-wide"
         style={{
-          fontFamily: "var(--font-plus-jakarta)",
+          fontFamily: "var(--font-poppins)",
           fontWeight: 500,
           letterSpacing: "0.04em",
           color: isActive ? "rgba(28,28,28,0.5)" : "rgba(28,28,28,0.25)",

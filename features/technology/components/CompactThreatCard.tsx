@@ -128,13 +128,13 @@ export function CompactThreatCard({ layer, index, reducedMotion }: CompactCardPr
       {/* ── Title + description ── */}
       <h3
         className="relative mt-3 text-base font-semibold leading-tight text-foreground"
-        style={{ fontFamily: "var(--font-plus-jakarta)", letterSpacing: "-0.02em" }}
+        style={{ fontFamily: "var(--font-poppins)", letterSpacing: "-0.02em" }}
       >
         {layer.title}
       </h3>
       <p
         className="relative mt-1 text-xs text-muted-foreground"
-        style={{ fontFamily: "var(--font-plus-jakarta)" }}
+        style={{ fontFamily: "var(--font-poppins)" }}
       >
         {layer.description}
       </p>
@@ -144,7 +144,7 @@ export function CompactThreatCard({ layer, index, reducedMotion }: CompactCardPr
         <span
           className="tabular-nums leading-none tracking-tighter"
           style={{
-            fontFamily: "var(--font-plus-jakarta)",
+            fontFamily: "var(--font-poppins)",
             fontWeight: 700,
             fontSize: "clamp(2rem, 5vw, 2.5rem)",
             color: p.iconColor,
@@ -154,7 +154,7 @@ export function CompactThreatCard({ layer, index, reducedMotion }: CompactCardPr
         </span>
         <span
           className="pb-1 text-xs leading-tight text-muted-foreground"
-          style={{ fontFamily: "var(--font-plus-jakarta)", maxWidth: "140px" }}
+          style={{ fontFamily: "var(--font-poppins)", maxWidth: "140px" }}
         >
           {layer.stat.label}
         </span>
@@ -171,7 +171,7 @@ export function CompactThreatCard({ layer, index, reducedMotion }: CompactCardPr
       >
         <p
           className="text-sm text-muted-foreground leading-relaxed"
-          style={{ fontFamily: "var(--font-plus-jakarta)" }}
+          style={{ fontFamily: "var(--font-poppins)" }}
         >
           {layer.detail}
         </p>

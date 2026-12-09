@@ -104,7 +104,7 @@ function spawnCleanBubble(
 
 function drawBubble(
   ctx: CanvasRenderingContext2D,
-  b: Bubble,
+  b: Bubble, fontFamily: string,
 ) {
   if (b.opacity < 0.02) return;
 
@@ -150,7 +150,7 @@ function drawBubble(
   ctx.stroke();
 
   // ── pollutant name (top, small) ──────────────────────────────────────
-  ctx.font = "600 8.5px 'Plus Jakarta Sans', Inter, system-ui, sans-serif";
+  ctx.font = `600 8.5px ${fontFamily}`;
   ctx.textAlign    = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = isDirty
@@ -160,7 +160,7 @@ function drawBubble(
 
   // ── value (bold, center) ─────────────────────────────────────────────
   const vSize = value.length > 3 ? 12 : 15;
-  ctx.font = `800 ${vSize}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`;
+  ctx.font = `800 ${vSize}px ${fontFamily}`;
   ctx.fillStyle = isDirty
     ? "rgba(252, 192, 82, 0.98)"
     : "rgba(68, 222, 152, 0.98)";
@@ -168,7 +168,7 @@ function drawBubble(
 
   // ── unit (tiny, bottom) ──────────────────────────────────────────────
   if (unit) {
-    ctx.font = "500 7.5px 'Plus Jakarta Sans', Inter, system-ui, sans-serif";
+    ctx.font = `500 7.5px ${fontFamily}`;
     ctx.fillStyle = isDirty
       ? "rgba(212, 142, 55, 0.58)"
       : "rgba(48, 188, 195, 0.58)";
@@ -194,7 +194,7 @@ export function PollutantBubbles({ anchor }: PollutantBubblesProps) {
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d"); const resolvedFont = getComputedStyle(document.body).fontFamily || "'Poppins', system-ui, sans-serif";
     if (!ctx) return;
 
     let W = 0, H = 0, dpr = 1;
@@ -273,7 +273,7 @@ export function PollutantBubbles({ anchor }: PollutantBubblesProps) {
           }
         }
 
-        drawBubble(ctx, b);
+        drawBubble(ctx, b, resolvedFont);
       }
 
       frameRef.current = requestAnimationFrame(tick);

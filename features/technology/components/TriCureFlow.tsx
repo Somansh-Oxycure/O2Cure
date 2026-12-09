@@ -260,14 +260,14 @@ export function TriCureFlow({
             <div className="flex flex-col items-start">
               <span
                 className="text-xs font-semibold tracking-[0.1em] text-muted-foreground"
-                style={{ fontFamily: "var(--font-plus-jakarta)", fontSize: "9pt", letterSpacing: "0.08em" }}
+                style={{ fontFamily: "var(--font-poppins)", fontSize: "9pt", letterSpacing: "0.08em" }}
               >
                 Integrated Platform
               </span>
               <span
                 className="text-foreground"
                 style={{
-                  fontFamily: "var(--font-plus-jakarta)",
+                  fontFamily: "var(--font-poppins)",
                   fontWeight: 600,
                   fontSize: "1.0625rem",
                   letterSpacing: "-0.02em",
@@ -316,7 +316,7 @@ export function TriCureFlow({
         <div
           className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5"
           style={{
-            fontFamily: "var(--font-plus-jakarta)",
+            fontFamily: "var(--font-poppins)",
             fontWeight: 600,
             fontSize: "9pt",
             letterSpacing: "0.1em",

@@ -323,7 +323,7 @@ function HybridOverlay({
         x={cx} y={cy + us / 2 + 3.5}
         textAnchor="middle" fontSize="2.5" fontWeight="700"
         fill={phase === "clean" ? "#22C55E" : "#3B82F6"}
-        fontFamily="sans-serif"
+        fontFamily="var(--font-poppins), sans-serif"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }}
         transition={{ delay: 0.8 }}
       >
@@ -504,7 +504,7 @@ function MaxCureOverlay({
         x={unitCx} y={unitY + unitH + 3.5}
         textAnchor="middle" fontSize="2.4" fontWeight="700"
         fill={phase === "clean" ? "#22C55E" : "#C5A059"}
-        fontFamily="sans-serif"
+        fontFamily="var(--font-poppins), sans-serif"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }}
         transition={{ delay: 0.7 }}
       >

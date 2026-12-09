@@ -81,7 +81,7 @@ export function TechnologySection() {
             <Reveal delay={0.18} distance={20}>
               <p
                 className="mx-auto mt-4 max-w-3xl text-base text-muted-foreground sm:text-lg sm:leading-relaxed"
-                style={{ fontFamily: "var(--font-plus-jakarta)", fontWeight: 400 }}
+                style={{ fontFamily: "var(--font-poppins)", fontWeight: 400 }}
               >
                 {supporting}
               </p>

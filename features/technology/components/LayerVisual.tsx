@@ -215,7 +215,7 @@ function GasOdorVisual({
         fontSize="9"
         fill={p.raw}
         fillOpacity="0.55"
-        fontFamily="var(--font-plus-jakarta)"
+        fontFamily="var(--font-poppins)"
         fontWeight="600"
         letterSpacing="0.08em"
       >

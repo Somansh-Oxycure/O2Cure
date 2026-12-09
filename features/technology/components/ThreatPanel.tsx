@@ -101,14 +101,14 @@ export function ThreatPanel({ layer, reducedMotion }: ThreatPanelProps) {
             <div>
               <p
                 className="text-[10px] font-semibold tracking-[0.1em] text-muted-foreground"
-                style={{ fontFamily: "var(--font-plus-jakarta)" }}
+                style={{ fontFamily: "var(--font-poppins)" }}
               >
                 Layer {layer.number}
               </p>
               <h3
                 className="text-xl font-semibold leading-tight text-foreground"
                 style={{
-                  fontFamily: "var(--font-plus-jakarta)",
+                  fontFamily: "var(--font-poppins)",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -120,7 +120,7 @@ export function ThreatPanel({ layer, reducedMotion }: ThreatPanelProps) {
           {/* Description */}
           <p
             className="mt-4 text-sm text-muted-foreground"
-            style={{ fontFamily: "var(--font-plus-jakarta)" }}
+            style={{ fontFamily: "var(--font-poppins)" }}
           >
             {layer.description}
           </p>
@@ -133,7 +133,7 @@ export function ThreatPanel({ layer, reducedMotion }: ThreatPanelProps) {
             <span
               className="font-heading tabular-nums leading-none"
               style={{
-                fontFamily: "var(--font-plus-jakarta)",
+                fontFamily: "var(--font-poppins)",
                 fontWeight: 700,
                 fontSize: "clamp(2.8rem, 6vw, 3.8rem)",
                 letterSpacing: "-0.04em",
@@ -144,7 +144,7 @@ export function ThreatPanel({ layer, reducedMotion }: ThreatPanelProps) {
             </span>
             <span
               className="max-w-[10rem] text-xs leading-tight text-muted-foreground"
-              style={{ fontFamily: "var(--font-plus-jakarta)" }}
+              style={{ fontFamily: "var(--font-poppins)" }}
             >
               {layer.stat.label}
             </span>
@@ -168,7 +168,7 @@ export function ThreatPanel({ layer, reducedMotion }: ThreatPanelProps) {
                 transition={{ delay: reducedMotion ? 0 : 0.08 + i * 0.06, duration: 0.2 }}
                 className="inline-flex items-center rounded-md px-2 py-0.5 text-[9pt] font-semibold"
                 style={{
-                  fontFamily: "var(--font-plus-jakarta)",
+                  fontFamily: "var(--font-poppins)",
                   letterSpacing: "0.05em",
                   background: p.badgeBg,
                   borderWidth: 1,
@@ -185,7 +185,7 @@ export function ThreatPanel({ layer, reducedMotion }: ThreatPanelProps) {
           {/* Spec line */}
           <p
             className="mt-3 text-[10px] tracking-wide text-muted-foreground/60"
-            style={{ fontFamily: "var(--font-plus-jakarta)", letterSpacing: "0.04em" }}
+            style={{ fontFamily: "var(--font-poppins)", letterSpacing: "0.04em" }}
           >
             {layer.spec}
           </p>
