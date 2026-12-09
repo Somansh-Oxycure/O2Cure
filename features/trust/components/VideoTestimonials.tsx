@@ -32,6 +32,19 @@ const youtubeShorts: string[] = [
   "https://www.youtube.com/shorts/P6Chct9ZFCk",
   "https://www.youtube.com/shorts/lz6XPp9JhsE",
   "https://www.youtube.com/shorts/U8Ij_MeD4Gg",
+  "https://www.youtube.com/shorts/ece-Ew98Ltk",
+  "https://www.youtube.com/shorts/kBkqyLAO3H8",
+  "https://www.youtube.com/shorts/tKsE3LGjqtk",
+  "https://www.youtube.com/shorts/dt56IwBe9gw",
+  "https://www.youtube.com/shorts/tKL6qk00UPE",
+  "https://www.youtube.com/shorts/AuNHUVKjYGc",
+  "https://www.youtube.com/shorts/uyAB9vBemSg",
+  "https://www.youtube.com/shorts/WTCO0dJYNy0",
+  "https://www.youtube.com/shorts/xBHpn0xqI1Q",
+  "https://www.youtube.com/shorts/QfOypUBGLyg",
+  "https://www.youtube.com/shorts/LibBGorMp6I",
+  "https://www.youtube.com/shorts/LTPIOfFm5a8",
+  "https://www.youtube.com/shorts/ZRPBj7UIfDA",
 ];
 
 function extractShortId(urlOrId: string): string {
