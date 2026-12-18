@@ -28,7 +28,8 @@ function SplashCursor({
   const isExcludedRoute =
     pathname?.startsWith('/airaudit') ||
     pathname?.startsWith('/thankyou') ||
-    pathname?.startsWith('/audit');
+    pathname?.startsWith('/audit') ||
+    pathname?.startsWith('/maxcure');
 
   useEffect(() => {
     if (isExcludedRoute) return;
@@ -1070,7 +1071,7 @@ function SplashCursor({
       window.removeEventListener('touchend', handleTouchEnd);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isExcludedRoute]);
 
   if (isExcludedRoute) return null;
 

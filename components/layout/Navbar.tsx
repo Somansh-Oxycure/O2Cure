@@ -43,7 +43,9 @@ export function Navbar() {
     pathname === "/airaudit" ||
     pathname.startsWith("/airaudit/") ||
     pathname === "/thankyou" ||
-    pathname.startsWith("/thankyou/")
+    pathname.startsWith("/thankyou/") ||
+    pathname === "/maxcure" ||
+    pathname.startsWith("/maxcure/")
   ) {
     return null;
   }
