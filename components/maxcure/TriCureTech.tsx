@@ -68,10 +68,10 @@ export function TriCureTech() {
 
       <div className="relative z-10 w-full md:mx-auto md:max-w-[1040px] lg:max-w-[1080px]">
         <SectionReveal>
-          <p className="relative z-10 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-[#1d429b] md:text-[12px] md:tracking-[0.15em] lg:text-[13px]">
+          <p className="relative z-10 text-center text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
             BEYOND ONE DIMENSION
           </p>
-          <h2 className="relative z-10 mt-[8px] text-center text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0b1e40] md:mt-[10px] md:text-[32px] md:leading-[1.15] lg:text-[38px]">
+          <h2 className="relative z-10 mt-[10px] text-center text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
             {formatBrandText("O2Cure’s TriCure™ Technology")}
           </h2>
         </SectionReveal>
@@ -84,10 +84,10 @@ export function TriCureTech() {
               className="relative flex min-h-[168px] w-full items-center justify-between overflow-hidden rounded-[22px] border border-white/95 bg-white/75 px-[20px] py-[22px] shadow-[0_14px_34px_-12px_rgba(37,118,186,0.20),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md md:h-full md:min-h-[240px] md:flex-col-reverse md:items-start md:justify-between md:rounded-[22px] md:p-[22px] lg:p-[24px]"
             >
               <div className="relative z-10 w-[52%] pr-[6px] md:w-full md:pr-0 md:pt-[12px]">
-                <h3 className="text-[24px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0b1e40] md:text-[20px] lg:text-[22px]">
+                <h3 className="text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-[#153954] md:text-[20px] lg:text-[22px]">
                   Particles
                 </h3>
-                <p className="mt-[8px] text-[13.5px] font-medium leading-[1.45] text-[#283b54] md:mt-[6px] md:text-[14px] md:leading-[1.5]">
+                <p className="mt-[8px] text-[13.5px] font-normal leading-[1.55] text-[#52748c] md:mt-[6px] md:text-[14px]">
                   True HEPA filters fine dust and PM2.5.
                 </p>
               </div>
@@ -154,10 +154,10 @@ export function TriCureTech() {
               className="relative flex min-h-[168px] w-full items-center justify-between overflow-hidden rounded-[22px] border border-white/95 bg-white/75 px-[20px] py-[22px] shadow-[0_14px_34px_-12px_rgba(37,118,186,0.20),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md md:h-full md:min-h-[240px] md:flex-col-reverse md:items-start md:justify-between md:rounded-[22px] md:p-[22px] lg:p-[24px]"
             >
               <div className="relative z-10 w-[50%] pr-[6px] md:w-full md:pr-0 md:pt-[12px]">
-                <h3 className="text-[24px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0b1e40] md:text-[20px] lg:text-[22px]">
+                <h3 className="text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-[#153954] md:text-[20px] lg:text-[22px]">
                   Microbes
                 </h3>
-                <p className="mt-[8px] text-[13.5px] font-medium leading-[1.45] text-[#283b54] md:mt-[6px] md:text-[14px] md:leading-[1.5]">
+                <p className="mt-[8px] text-[13.5px] font-normal leading-[1.55] text-[#52748c] md:mt-[6px] md:text-[14px]">
                   PHI technology helps reduce airborne microbes.
                 </p>
               </div>
@@ -312,10 +312,10 @@ export function TriCureTech() {
             className="relative flex min-h-[168px] w-full items-center justify-between overflow-hidden rounded-[22px] border border-white/95 bg-white/75 px-[20px] py-[22px] shadow-[0_14px_34px_-12px_rgba(37,118,186,0.20),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md md:h-full md:min-h-[240px] md:flex-col-reverse md:items-start md:justify-between md:rounded-[22px] md:p-[22px] lg:p-[24px]"
           >
             <div className="relative z-10 w-[52%] pr-[6px] md:w-full md:pr-0 md:pt-[12px]">
-              <h3 className="text-[24px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0b1e40] md:text-[20px] lg:text-[22px]">
+              <h3 className="text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-[#153954] md:text-[20px] lg:text-[22px]">
                 Gases
               </h3>
-              <p className="mt-[8px] text-[13.5px] font-medium leading-[1.45] text-[#283b54] md:mt-[6px] md:text-[14px] md:leading-[1.5]">
+              <p className="mt-[8px] text-[13.5px] font-normal leading-[1.55] text-[#52748c] md:mt-[6px] md:text-[14px]">
                 Gas filters can be tailored to your space.
               </p>
             </div>

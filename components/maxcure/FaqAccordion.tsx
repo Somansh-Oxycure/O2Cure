@@ -45,13 +45,13 @@ export function FaqAccordion() {
     >
       <div className="w-full md:mx-auto md:max-w-[1040px] lg:max-w-[1080px]">
         <SectionReveal className="text-center">
-          <p className="text-[10px] font-semibold uppercase leading-[1.65] tracking-[0.06em] text-[#0879bd] md:text-[11px] md:tracking-[0.14em]">
+          <p className="text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
             FREQUENTLY ASKED QUESTIONS
           </p>
-          <h2 className="mt-[10px] text-[32px] font-semibold leading-[1.13] tracking-[-0.02em] text-[#153954] md:mt-[10px] md:text-[32px] md:leading-[1.15] lg:text-[38px]">
+          <h2 className="mt-[10px] text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
             Good to know.
           </h2>
-          <p className="mx-auto mt-[10px] max-w-[320px] text-[14px] font-normal leading-[1.55] text-[#52748c] md:mt-[10px] md:max-w-[480px] md:text-[15px]">
+          <p className="mx-auto mt-[10px] max-w-[320px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mt-[12px] md:max-w-[480px] md:text-[15.5px]">
             Answers on MAXCure, TriCure™ science, and certified safety.
           </p>
         </SectionReveal>

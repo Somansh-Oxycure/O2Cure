@@ -542,14 +542,14 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
     >
       <div className="w-full md:mx-auto md:grid md:max-w-[1040px] md:grid-cols-12 md:items-start md:gap-10 lg:max-w-[1080px] lg:gap-12">
         <SectionReveal className="md:col-span-5 md:sticky md:top-[96px] md:text-left">
-          <p className="text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.12em] text-[#2B6CB0] md:text-[11.5px]">
+          <p className="text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
             TAILORED TO YOUR SPACE
           </p>
-          <h2 className="mt-2.5 text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#153954] md:mt-2.5 md:text-[34px] md:leading-[1.1] lg:text-[40px]">
+          <h2 className="mt-[10px] text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
             Book a free
             <span className="block">consultation.</span>
           </h2>
-          <p className="mt-3 text-[15px] font-normal leading-[1.6] text-[#52748c] md:mx-0 md:max-w-[400px] md:text-[15px]">
+          <p className="mt-[10px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mx-0 md:mt-[12px] md:max-w-[400px] md:text-[15.5px]">
             {formatBrandText(
               "A certified O₂Cure air quality engineer will reach out within 24 hours — free, zero obligation.",
             )}

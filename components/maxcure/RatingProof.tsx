@@ -47,7 +47,7 @@ export function RatingProof() {
       </div>
 
       <SectionReveal delay={0.35}>
-        <h2 className="text-[32px] font-semibold leading-[1.13] tracking-[-0.02em] text-[#153954]">
+        <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           Rated 5 Stars
         </h2>
       </SectionReveal>

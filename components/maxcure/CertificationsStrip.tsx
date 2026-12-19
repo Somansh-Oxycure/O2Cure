@@ -118,7 +118,7 @@ export function CertificationsStrip() {
       className="w-full overflow-hidden bg-white pt-[56px] pb-[44px] md:py-16 lg:py-20"
     >
       <SectionReveal className="px-[22px] md:mx-auto md:max-w-[1040px] md:px-6 lg:max-w-[1080px]">
-        <h2 className="text-center text-[32px] font-semibold leading-[1.13] tracking-[-0.02em] text-[#153954] md:text-[32px] lg:text-[38px]">
+        <h2 className="text-center text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           <span className="block md:inline">Confidence, </span>
           <span className="block text-[#879baa] md:inline">
             backed by evidence

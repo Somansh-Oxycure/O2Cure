@@ -184,14 +184,14 @@ export function MaxCureTestimonials() {
             </span>
           </div>
 
-          <h2 className="mt-4 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#153954] md:mt-4 md:text-[32px] md:leading-[1.15] lg:text-[38px]">
+          <h2 className="mt-4 text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
             Heard inside{" "}
             <span className="bg-gradient-to-r from-[#1f5c8a] to-[#0879bd] bg-clip-text text-transparent">
               real spaces.
             </span>
           </h2>
 
-          <p className="mt-2.5 max-w-[330px] text-[14px] font-normal leading-[1.55] text-[#52748c] md:mt-2.5 md:max-w-[480px] md:text-[15px]">
+          <p className="mt-[10px] max-w-[330px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mt-[12px] md:max-w-[480px] md:text-[15.5px]">
             Brief notes from homes, schools, clinics, and offices running
             MAXCure.
           </p>

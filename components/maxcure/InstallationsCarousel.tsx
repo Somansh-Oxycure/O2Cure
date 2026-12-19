@@ -78,10 +78,10 @@ export function InstallationsCarousel() {
       className="relative w-full scroll-mt-[84px] overflow-hidden bg-white py-[56px] md:py-16 lg:py-20"
     >
       <SectionReveal className="px-[22px] md:mx-auto md:max-w-[1040px] md:px-6 md:text-center lg:max-w-[1080px]">
-        <h2 className="text-[32px] font-semibold leading-[1.13] tracking-[-0.02em] text-[#153954] md:text-[32px] md:leading-[1.15] lg:text-[38px]">
+        <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           MAXCure in action
         </h2>
-        <p className="mt-[12px] text-[15px] font-normal leading-[1.65] text-[#52748c] md:mx-auto md:max-w-[540px] md:text-[15px]">
+        <p className="mt-[10px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mx-auto md:mt-[12px] md:max-w-[540px] md:text-[15.5px]">
           A closer look at how the system integrates into real spaces.
         </p>
       </SectionReveal>
@@ -158,8 +158,8 @@ export function InstallationsCarousel() {
         delay={0.1}
         className="mt-[26px] px-[22px] md:mx-auto md:mt-[28px] md:max-w-[1040px] md:px-6 lg:max-w-[1080px]"
       >
-        <p className="text-[15px] font-medium leading-[1.6] tracking-[0.01em] text-[#6b818d] md:text-[14.5px] md:leading-[1.65] lg:text-[15px]">
-          <strong className="font-bold text-[#526c7c]">MAXCure </strong>
+        <p className="text-[15px] font-medium leading-[1.6] tracking-[0.01em] text-[#52748c] md:text-[14.5px] md:leading-[1.65] lg:text-[15px]">
+          <strong className="font-semibold text-[#153954]">MAXCure </strong>
           brings advanced air purification into the very fabric of your space.
           With a precisely engineered opening, the system blends seamlessly into
           your walls, preserving the aesthetics and openness of your interiors.

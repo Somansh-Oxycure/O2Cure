@@ -116,10 +116,10 @@ export function ComparisonTable() {
 
       <div className="relative z-10 w-full md:mx-auto md:max-w-[1040px] lg:max-w-[1080px]">
         <SectionReveal className="relative z-10 text-center">
-          <h2 className="text-[32px] font-semibold leading-[1.13] tracking-[-0.02em] text-[#153954] md:text-[32px] md:leading-[1.15] lg:text-[38px]">
+          <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
             MAXCure vs. others
           </h2>
-          <p className="mt-[12px] text-[15px] font-normal leading-[1.65] text-[#52748c] md:mx-auto md:max-w-[620px] md:text-[15px]">
+          <p className="mt-[10px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mx-auto md:mt-[12px] md:max-w-[620px] md:text-[15.5px]">
             An integrated approach compared with conventional floor-standing air
             purifiers.
           </p>

@@ -499,7 +499,7 @@ export function MaxCureHero({
           duration: prefersReducedMotion ? 0 : 0.65,
           ease: PREMIUM_EASE,
         }}
-        className="relative z-10 w-full text-center text-[52px] font-semibold leading-[1.05] tracking-[-0.055em] text-[#154a71] md:max-w-[960px] md:text-[48px] md:leading-[1.06] md:tracking-[-0.03em] lg:text-[56px] xl:text-[62px]"
+        className="relative z-10 w-full text-center text-[52px] font-bold leading-[1.05] tracking-[-0.055em] text-[#153954] md:max-w-[960px] md:text-[48px] md:leading-[1.06] md:tracking-[-0.03em] lg:text-[56px] xl:text-[62px]"
       >
         <span className="block bg-gradient-to-r from-[#154a71] via-[#288dd7] via-[79%] to-[#c9e8ff] to-[96%] bg-clip-text text-transparent">
           One Space

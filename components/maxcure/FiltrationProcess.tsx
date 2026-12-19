@@ -41,13 +41,13 @@ export function FiltrationProcess() {
       className="relative z-0 w-full scroll-mt-[84px] overflow-hidden bg-white pt-[64px] pb-0 md:pt-16 lg:pt-20"
     >
       <SectionReveal className="relative z-10 px-[22px] md:mx-auto md:max-w-[1040px] md:px-6 md:text-center lg:max-w-[1080px]">
-        <p className="text-[10px] font-semibold uppercase leading-[1.65] tracking-[0.06em] text-[#0879bd] md:text-[11.5px] md:tracking-[0.14em]">
+        <p className="text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
           FILTRATION PROCESS
         </p>
-        <h2 className="mt-[10px] text-[32px] font-semibold leading-[1.13] tracking-[-0.02em] text-[#153954] md:mt-[10px] md:text-[32px] md:leading-[1.15] lg:text-[38px]">
+        <h2 className="mt-[10px] text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           Layer by layer
         </h2>
-        <p className="mt-[10px] text-[15px] font-normal leading-[1.65] text-[#52748c] md:mx-auto md:mt-[10px] md:max-w-[520px] md:text-[15px]">
+        <p className="mt-[10px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mx-auto md:mt-[12px] md:max-w-[520px] md:text-[15.5px]">
           Explore the filtration components inside MAXCure.
         </p>
       </SectionReveal>

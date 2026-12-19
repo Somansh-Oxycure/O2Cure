@@ -23,7 +23,7 @@ export function AddonsMonitor() {
     >
       <div className="w-full md:mx-auto md:max-w-[1040px] lg:max-w-[1080px]">
         <SectionReveal>
-          <h2 className="text-center text-[30px] font-bold leading-[1.15] tracking-[-0.03em] text-[#153954] md:text-[36px] lg:text-[42px]">
+          <h2 className="text-center text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
             Add-ons{" "}
             <span className="inline-block bg-[#d6f5ff] px-[8px] py-[1px] text-[#153954]">
               included

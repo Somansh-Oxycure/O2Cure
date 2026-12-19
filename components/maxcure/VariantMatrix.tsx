@@ -74,7 +74,7 @@ export function VariantMatrix({
       className="relative z-10 w-full overflow-hidden bg-[#f6fbff] px-[20px] py-[48px] md:px-6 md:py-[72px] lg:py-[88px]"
     >
       <SectionReveal>
-        <h2 className="text-center text-[30px] font-bold leading-[1.15] tracking-[-0.03em] text-[#153954] md:text-[36px] lg:text-[42px]">
+        <h2 className="text-center text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           Choose your{" "}
           <span className="inline-block bg-[#d6f5ff] px-[8px] py-[1px] text-[#153954]">
             MaxCure
