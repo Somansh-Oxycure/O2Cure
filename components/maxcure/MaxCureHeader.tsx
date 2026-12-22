@@ -7,6 +7,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
+import { useLenis } from "lenis/react";
 import Image from "next/image";
 import type React from "react";
 import { useState } from "react";
@@ -26,6 +27,7 @@ const NAV_LINKS = [
 export function MaxCureHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const lenis = useLenis();
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -37,6 +39,18 @@ export function MaxCureHeader() {
     setIsScrolled(latest > 24);
   });
 
+  const handleScrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: Boolean(prefersReducedMotion) });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }
+  };
+
   const handleScrollToHash = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -45,7 +59,17 @@ export function MaxCureHeader() {
     const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (lenis) {
+        lenis.scrollTo(target, {
+          offset: -84,
+          immediate: Boolean(prefersReducedMotion),
+        });
+      } else {
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }
     }
   };
 
@@ -62,6 +86,7 @@ export function MaxCureHeader() {
       >
         <a
           href="#maxcure-main"
+          onClick={handleScrollToTop}
           aria-label="O2Cure MAXCure top"
           className="flex shrink-0 items-center"
         >

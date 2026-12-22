@@ -10,7 +10,6 @@ import Image from "next/image";
 import { useRef } from "react";
 
 import { SectionReveal } from "@/components/maxcure/MaxCureMotion";
-import { formatBrandText } from "@/lib/brand";
 
 /**
  * Section 6: TriCure™ Technology stacked horizontal glass cards with
@@ -68,11 +67,12 @@ export function TriCureTech() {
 
       <div className="relative z-10 w-full md:mx-auto md:max-w-[1040px] lg:max-w-[1080px]">
         <SectionReveal>
-          <p className="relative z-10 text-center text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
-            BEYOND ONE DIMENSION
-          </p>
-          <h2 className="relative z-10 mt-[10px] text-center text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
-            {formatBrandText("O2Cure’s TriCure™ Technology")}
+          <h2 className="relative z-10 text-center text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
+            O
+            <sub className="relative -bottom-[0.12em] align-baseline text-[0.68em]">
+              2
+            </sub>
+            Cure’s TriCure Technology
           </h2>
         </SectionReveal>
 

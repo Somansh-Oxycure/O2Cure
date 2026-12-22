@@ -4,6 +4,11 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
+import {
+  HeroSeasonalBreeze,
+  generateSeasonalWave,
+  type SeasonalWave,
+} from "@/components/maxcure/HeroSeasonalBreeze";
 import { PREMIUM_EASE } from "@/components/maxcure/MaxCureMotion";
 import { cn } from "@/lib/utils";
 
@@ -26,8 +31,7 @@ const VARIANT_CONFIG: Record<MaxCureVariant, VariantVisualConfig> = {
     treeSrc: "/maxcure/hero-blossom-branch.webp",
     interiorSrc: "/maxcure/hero-maxcure-interior-ducted.webp",
     videoSrc: "/maxcure/Maxcure%20Loop.mp4",
-    tagline:
-      "Ducted indoor recirculation — whole-space purification built in.",
+    tagline: "Ducted recirculation for whole-space purification.",
     backdrop:
       "radial-gradient(69.4% 71.4% at 48.6% 57.1%, #bce4ff 0%, #f7fbff 100%)",
     streamPrimary: "#2ea3dc",
@@ -38,8 +42,7 @@ const VARIANT_CONFIG: Record<MaxCureVariant, VariantVisualConfig> = {
       "/maxcure/lush-evergreen-tree-with-full-canopy-isolated-transparent-background.webp",
     interiorSrc: "/maxcure/hero-maxcure-interior.webp",
     videoSrc: "/maxcure/Maxcure%20Fresh.mp4",
-    tagline:
-      "Filtered outdoor air brought in — cuts indoor CO₂ & stuffiness.",
+    tagline: "Filtered fresh air reduces CO₂ and stuffiness.",
     backdrop:
       "radial-gradient(69.4% 71.4% at 48.6% 57.1%, #c4f0e4 0%, #f5fcf9 100%)",
     streamPrimary: "#10b981",
@@ -49,217 +52,13 @@ const VARIANT_CONFIG: Record<MaxCureVariant, VariantVisualConfig> = {
     treeSrc: "/maxcure/majestic-pine-tree-symbol-resilience-longevity.webp",
     interiorSrc: "/maxcure/hero-maxcure-interior.webp",
     videoSrc: "/maxcure/365%20Maxcureee.mp4",
-    tagline: "Year-round purified air — integrated heating & cooling.",
+    tagline: "Year-round air purification with heating & cooling.",
     backdrop:
       "radial-gradient(69.4% 71.4% at 48.6% 57.1%, #c9e2ff 0%, #f7faff 100%)",
     streamPrimary: "#288dd7",
     streamSecondary: "#f59e0b",
   },
 };
-
-interface SakuraPetalSpec {
-  startLeft: string;
-  startTop: string;
-  xFrames: [string, string, string, string];
-  yFrames: [string, string, string, string];
-  size: number;
-  startRotate: number;
-  rotFrames: [number, number, number, number];
-  delay: number;
-  duration: number;
-  opacity: number;
-  blurPx: 0 | 0.6 | 1.2;
-  paletteIndex: 0 | 1 | 2;
-  shapeVariant: 0 | 1;
-}
-
-const SAKURA_PALETTES: readonly [
-  { from: string; mid: string; to: string },
-  { from: string; mid: string; to: string },
-  { from: string; mid: string; to: string },
-] = [
-  { from: "#fbe4ec", mid: "#f0acc2", to: "#da7e9d" },
-  { from: "#fff1f5", mid: "#f5c2d3", to: "#e391ad" },
-  { from: "#f6d1de", mid: "#e592ae", to: "#cc6c8c" },
-];
-
-function randRange(min: number, max: number): number {
-  return min + Math.random() * (max - min);
-}
-
-function generateRandomBlossomWave(): SakuraPetalSpec[] {
-  const count = 12;
-  const slotWidth = 90 / count;
-
-  return Array.from({ length: count }, (_, idx) => {
-    const startLeft = `${(4 + idx * slotWidth + randRange(0.5, slotWidth - 0.5)).toFixed(1)}%`;
-
-    const blurPx: 0 | 0.6 | 1.2 =
-      idx === 2 || idx === 9
-        ? 1.2
-        : idx % 3 === 0
-          ? 0.6
-          : 0;
-
-    const size =
-      blurPx === 1.2
-        ? Math.round(randRange(14, 17))
-        : blurPx === 0.6
-          ? Math.round(randRange(10, 13))
-          : Math.round(randRange(12, 16));
-
-    const opacity =
-      blurPx === 1.2
-        ? Number(randRange(0.38, 0.48).toFixed(2))
-        : blurPx === 0.6
-          ? Number(randRange(0.4, 0.52).toFixed(2))
-          : Number(randRange(0.48, 0.62).toFixed(2));
-
-    const swaySign = Math.random() < 0.5 ? 1 : -1;
-    const sway1 = Math.round(randRange(24, 58)) * swaySign;
-    const sway2 = Math.round(randRange(24, 65)) * -swaySign;
-    const sway3 = Math.round(randRange(24, 52)) * swaySign;
-
-    const startRotate = Math.round(randRange(-35, 35));
-    const rotDirection = Math.random() < 0.5 ? 1 : -1;
-    const totalRot = Math.round(randRange(50, 120)) * rotDirection;
-    const rotFrames: [number, number, number, number] = [
-      startRotate,
-      startRotate + Math.round(totalRot * 0.35),
-      startRotate + Math.round(totalRot * 0.68),
-      startRotate + totalRot,
-    ];
-
-    const delay = Number(randRange(0, 2.4).toFixed(2));
-    const duration = Number(randRange(7.5, 11.5).toFixed(2));
-    const paletteIndex = (idx % 3) as 0 | 1 | 2;
-    const shapeVariant = (idx % 2) as 0 | 1;
-
-    return {
-      startLeft,
-      startTop: "-6%",
-      xFrames: ["0px", `${sway1}px`, `${sway2}px`, `${sway3}px`],
-      yFrames: ["0vh", "36vh", "74vh", "114vh"],
-      size,
-      startRotate,
-      rotFrames,
-      delay,
-      duration,
-      opacity,
-      blurPx,
-      paletteIndex,
-      shapeVariant,
-    };
-  });
-}
-
-function CherryBlossomPetal({
-  gradId,
-  paletteIndex,
-  shapeVariant,
-}: {
-  gradId: string;
-  paletteIndex: 0 | 1 | 2;
-  shapeVariant: 0 | 1;
-}) {
-  const palette = SAKURA_PALETTES[paletteIndex];
-
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-full">
-      <defs>
-        <linearGradient id={gradId} x1="15%" y1="10%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor={palette.from} />
-          <stop offset="52%" stopColor={palette.mid} />
-          <stop offset="100%" stopColor={palette.to} />
-        </linearGradient>
-      </defs>
-      {shapeVariant === 0 ? (
-        <>
-          <path
-            d="M12.2 2.8C9.3 5.4 6.8 9.6 7.4 14.3C7.9 18 10.2 20.6 12 21.2C13.9 20.4 16.2 17.6 16.7 13.9C17.3 9.4 15.1 5.5 12.2 2.8ZM12.1 6.1L11.1 3.9C11.7 3.6 12.5 3.6 13.2 4L12.1 6.1Z"
-            fill={`url(#${gradId})`}
-          />
-          <path
-            d="M12.1 8.4C11 11.4 10.9 14.8 11.9 18.6"
-            stroke="#fff7fa"
-            strokeOpacity="0.45"
-            strokeWidth="0.9"
-            strokeLinecap="round"
-          />
-        </>
-      ) : (
-        <>
-          <path
-            d="M13.6 3.2C9.4 4.8 5.8 8.9 5.9 13.9C6 17.8 8.9 20.7 11.6 21.1C14.7 20.5 17.9 17.2 18.4 12.8C18.9 8.7 16.6 5.1 13.6 3.2ZM13 6.5L12.5 4.1C13.3 3.9 14.1 4.1 14.7 4.5L13 6.5Z"
-            fill={`url(#${gradId})`}
-          />
-          <path
-            d="M12.8 8.6C11.4 11.7 11.1 15 11.7 18.5"
-            stroke="#fff7fa"
-            strokeOpacity="0.45"
-            strokeWidth="0.95"
-            strokeLinecap="round"
-          />
-        </>
-      )}
-    </svg>
-  );
-}
-
-function CherryBlossomBreeze({
-  burstKey,
-  petals,
-}: {
-  burstKey: number;
-  petals: readonly SakuraPetalSpec[];
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-20 overflow-hidden select-none"
-    >
-      {petals.map((p, idx) => (
-        <motion.span
-          key={`sakura-${burstKey}-${idx}`}
-          className="absolute block"
-          style={{
-            left: p.startLeft,
-            top: p.startTop,
-            width: p.size,
-            height: p.size,
-            filter: p.blurPx > 0 ? `blur(${p.blurPx}px)` : undefined,
-          }}
-          initial={{
-            opacity: p.opacity,
-            x: p.xFrames[0],
-            y: p.yFrames[0],
-            rotate: p.startRotate,
-            scaleX: 1,
-          }}
-          animate={{
-            opacity: p.opacity,
-            x: p.xFrames,
-            y: p.yFrames,
-            rotate: p.rotFrames,
-            scaleX: [1, 0.72, 0.96, 0.78],
-          }}
-          transition={{
-            duration: p.duration,
-            delay: p.delay,
-            times: [0, 0.33, 0.67, 1],
-            ease: "linear",
-          }}
-        >
-          <CherryBlossomPetal
-            gradId={`sakura-grad-${burstKey}-${idx}`}
-            paletteIndex={p.paletteIndex}
-            shapeVariant={p.shapeVariant}
-          />
-        </motion.span>
-      ))}
-    </div>
-  );
-}
 
 export interface MaxCureHeroProps {
   activeVariant?: MaxCureVariant;
@@ -280,43 +79,60 @@ export function MaxCureHero({
 
   const currentVariant = activeVariant ?? internalVariant;
   const config = VARIANT_CONFIG[currentVariant];
-  const prevVariantRef = useRef<MaxCureVariant>(currentVariant);
   const burstCounterRef = useRef(0);
-  const [blossomBurst, setBlossomBurst] = useState<{
-    key: number;
-    petals: SakuraPetalSpec[];
-  } | null>(null);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const [loadedVideoSrc, setLoadedVideoSrc] = useState<string | null>(null);
+  const [seasonalWave, setSeasonalWave] = useState<SeasonalWave | null>(null);
+  const videoRefs = useRef<
+    Partial<Record<MaxCureVariant, HTMLVideoElement | null>>
+  >({});
+  const [readyVideos, setReadyVideos] = useState<
+    Partial<Record<MaxCureVariant, boolean>>
+  >({});
 
-  const isVideoReady = Boolean(
-    config.videoSrc && loadedVideoSrc === config.videoSrc,
-  );
-
-  useEffect(() => {
-    if (!config.videoSrc || prefersReducedMotion) return;
-    const video = heroVideoRef.current;
-    if (!video) return;
-    if (video.readyState >= 2) {
-      setLoadedVideoSrc(config.videoSrc);
-    }
-    video.play().catch(() => {});
-  }, [config.videoSrc, prefersReducedMotion]);
+  const markVideoReady = (variant: MaxCureVariant) => {
+    setReadyVideos((prev) =>
+      prev[variant] ? prev : { ...prev, [variant]: true },
+    );
+  };
 
   useEffect(() => {
-    if (prevVariantRef.current === currentVariant) return;
-    prevVariantRef.current = currentVariant;
     if (prefersReducedMotion) return;
+    const activeVideo = videoRefs.current[currentVariant];
+    if (activeVideo) {
+      if (activeVideo.readyState >= 2) {
+        markVideoReady(currentVariant);
+      }
+      activeVideo.play().catch(() => { });
+    }
+
+    const pauseTimer = window.setTimeout(() => {
+      VARIANTS.forEach((variant) => {
+        if (variant !== currentVariant) {
+          videoRefs.current[variant]?.pause();
+        }
+      });
+    }, 800);
+
+    return () => {
+      window.clearTimeout(pauseTimer);
+    };
+  }, [currentVariant, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setSeasonalWave(null);
+      return;
+    }
 
     burstCounterRef.current += 1;
-    setBlossomBurst({
+    setSeasonalWave({
       key: burstCounterRef.current,
-      petals: generateRandomBlossomWave(),
+      variant: currentVariant,
+      particles: generateSeasonalWave(currentVariant),
     });
 
     const timeoutId = window.setTimeout(() => {
-      setBlossomBurst(null);
-    }, 14500);
+      setSeasonalWave(null);
+    }, 21000);
 
     return () => {
       window.clearTimeout(timeoutId);
@@ -333,23 +149,27 @@ export function MaxCureHero({
   return (
     <section
       aria-label="MAXCure Hero"
-      className="relative flex w-full flex-col items-center gap-[18px] overflow-hidden px-[22px] pt-[46px] pb-0 md:gap-[8px] md:px-6 md:pt-[22px] lg:gap-[10px] lg:pt-[26px]"
+      className="relative flex w-full flex-col items-center gap-[15px] overflow-hidden px-[22px] pt-[34px] pb-0 md:gap-[8px] md:px-6 md:pt-[22px] lg:gap-[10px] lg:pt-[26px]"
       style={{
         background: VARIANT_CONFIG.Loop.backdrop,
       }}
     >
-      {/* Variant-tinted ambient backdrop wash */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        initial={false}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: prefersReducedMotion ? 0 : 0.6,
-          ease: PREMIUM_EASE,
-        }}
-        style={{ background: config.backdrop }}
-      />
+      {/* Variant-tinted ambient backdrop wash (smooth crossfade) */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={`backdrop-${currentVariant}`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.8,
+            ease: "easeInOut",
+          }}
+          style={{ background: config.backdrop }}
+        />
+      </AnimatePresence>
 
       {/* Desktop-only subtle radial lens flare glow */}
       <div
@@ -364,7 +184,7 @@ export function MaxCureHero({
       {/* Left subtle breeze-swaying tree */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[128px] left-[-195px] z-0 size-[306px] select-none md:top-auto md:bottom-[-115px] md:left-[-145px] md:size-[330px] lg:bottom-[-145px] lg:left-[-165px] lg:size-[390px] xl:bottom-[-165px] xl:left-[-175px] xl:size-[430px]"
+        className="pointer-events-none absolute top-[2px] left-[-180px] z-0 size-[270px] select-none md:top-auto md:bottom-[-122px] md:left-[-155px] md:size-[415px] lg:bottom-[-155px] lg:left-[-180px] lg:size-[500px] xl:bottom-[-175px] xl:left-[-195px] xl:size-[565px]"
       >
         <div className="size-full rotate-[11deg]">
           <motion.div
@@ -389,36 +209,34 @@ export function MaxCureHero({
                 }
             }
           >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={`left-${currentVariant}`}
-                className="relative size-full"
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, x: -10 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                exit={
-                  prefersReducedMotion
-                    ? undefined
-                    : { opacity: 0, x: -10 }
-                }
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.45,
-                  ease: PREMIUM_EASE,
-                }}
-              >
-                <Image
-                  src={config.treeSrc}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 430px, (min-width: 768px) 360px, 306px"
-                  priority
-                  className="object-contain"
-                />
-              </motion.div>
-            </AnimatePresence>
+            {VARIANTS.map((variant) => {
+              const isActive = variant === currentVariant;
+              return (
+                <motion.div
+                  key={`left-${variant}`}
+                  className="absolute inset-0 will-change-transform"
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                    x: isActive ? 0 : -14,
+                    scale: isActive ? 1 : 0.985,
+                  }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.75,
+                    ease: PREMIUM_EASE,
+                  }}
+                >
+                  <Image
+                    src={VARIANT_CONFIG[variant].treeSrc}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 565px, (min-width: 1024px) 500px, (min-width: 768px) 415px, 270px"
+                    priority
+                    className="object-contain"
+                  />
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
       </div>
@@ -426,7 +244,7 @@ export function MaxCureHero({
       {/* Right subtle breeze-swaying tree */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[316px] right-[-145px] z-0 size-[253px] select-none md:top-[155px] md:right-[-200px] md:size-[380px] lg:top-[160px] lg:right-[-255px] lg:size-[480px] xl:top-[150px] xl:right-[-295px] xl:size-[560px]"
+        className="pointer-events-none absolute top-[300px] right-[-175px] z-0 size-[290px] select-none md:top-[95px] md:right-[-265px] md:size-[520px] lg:top-[85px] lg:right-[-335px] lg:size-[650px] xl:top-[70px] xl:right-[-390px] xl:size-[750px]"
       >
         <div className="size-full -rotate-[10deg]">
           <motion.div
@@ -451,46 +269,39 @@ export function MaxCureHero({
                 }
             }
           >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={`right-${currentVariant}`}
-                className="relative size-full"
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, x: 10 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                exit={
-                  prefersReducedMotion
-                    ? undefined
-                    : { opacity: 0, x: 10 }
-                }
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.45,
-                  ease: PREMIUM_EASE,
-                }}
-              >
-                <Image
-                  src={config.treeSrc}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 560px, (min-width: 768px) 440px, 253px"
-                  priority
-                  className="object-contain"
-                />
-              </motion.div>
-            </AnimatePresence>
+            {VARIANTS.map((variant) => {
+              const isActive = variant === currentVariant;
+              return (
+                <motion.div
+                  key={`right-${variant}`}
+                  className="absolute inset-0 will-change-transform"
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                    x: isActive ? 0 : 14,
+                    scale: isActive ? 1 : 0.985,
+                  }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.75,
+                    ease: PREMIUM_EASE,
+                  }}
+                >
+                  <Image
+                    src={VARIANT_CONFIG[variant].treeSrc}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 750px, (min-width: 1024px) 650px, (min-width: 768px) 520px, 290px"
+                    priority
+                    className="object-contain"
+                  />
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
       </div>
 
-      {blossomBurst !== null && !prefersReducedMotion && (
-        <CherryBlossomBreeze
-          burstKey={blossomBurst.key}
-          petals={blossomBurst.petals}
-        />
-      )}
+      {!prefersReducedMotion && <HeroSeasonalBreeze wave={seasonalWave} />}
 
       <motion.h1
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -510,7 +321,7 @@ export function MaxCureHero({
         </span>
       </motion.h1>
 
-      <motion.p
+      {/* <motion.p
         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -521,7 +332,7 @@ export function MaxCureHero({
         className="relative z-10 max-w-[220px] text-center text-[13px] font-normal leading-[1.39] text-[#52748c] md:max-w-[540px] md:text-[16px] md:leading-[1.5] lg:text-[17px]"
       >
         True HEPA and PHI Technology. Three ways to fit your space.
-      </motion.p>
+      </motion.p> */}
 
       <motion.div
         role="tablist"
@@ -568,7 +379,7 @@ export function MaxCureHero({
       </motion.div>
 
       {/* Live 1-line variant summary */}
-      <div className="relative z-10 flex min-h-[36px] w-full items-center justify-center px-[8px] md:min-h-[20px]">
+      <div className="relative z-10 flex min-h-[26px] w-full items-center justify-center px-[8px] md:min-h-[20px]">
         <AnimatePresence mode="wait">
           <motion.p
             key={currentVariant}
@@ -576,10 +387,10 @@ export function MaxCureHero({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.24,
+              duration: prefersReducedMotion ? 0 : 0.35,
               ease: PREMIUM_EASE,
             }}
-            className="text-center text-[12px] font-medium leading-[1.4] text-[#1c5680] md:text-[13px]"
+            className="max-w-[290px] text-center text-[12px] font-medium leading-[1.4] text-[#1c5680] md:max-w-none md:text-[13px]"
           >
             {config.tagline}
           </motion.p>
@@ -587,10 +398,10 @@ export function MaxCureHero({
       </div>
 
       {/* MAXCure interior unit visual with animated airflow streamlines */}
-      <div className="relative z-10 mt-[6px] flex w-full justify-center md:-mt-[4px] md:-mb-[25px] lg:-mt-[6px] lg:-mb-[29px] xl:-mt-[8px] xl:-mb-[32px]">
+      <div className="relative z-10 mt-[4px] -mb-[16px] flex w-full justify-center md:-mt-[4px] md:-mb-[25px] lg:-mt-[6px] lg:-mb-[29px] xl:-mt-[8px] xl:-mb-[32px]">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-[48px] left-1/2 z-0 hidden -translate-x-1/2 select-none bg-gradient-to-b from-[#1f92c7] to-[#f5fbff] bg-clip-text text-[150px] font-semibold leading-none tracking-[-0.04em] text-transparent opacity-[0.14] md:-top-[10px] md:block md:text-[120px] lg:-top-[18px] lg:text-[155px] xl:-top-[24px] xl:text-[185px]"
+          className="pointer-events-none absolute -top-[28px] left-1/2 z-0 hidden -translate-x-1/2 select-none whitespace-nowrap bg-gradient-to-b from-[#1f92c7] to-[#f5fbff] bg-clip-text text-[150px] font-semibold leading-none tracking-[-0.04em] text-transparent opacity-[0.14] md:-top-[6px] md:block md:text-[165px] lg:-top-[14px] lg:text-[220px] xl:-top-[24px] xl:text-[275px]"
         >
           MAXCure
         </span>
@@ -618,49 +429,81 @@ export function MaxCureHero({
             }
             className="pointer-events-none absolute top-[10%] left-[6%] h-[36%] w-[42%] rounded-full bg-[#50b8ff]/35 blur-[24px]"
           />
-          <Image
-            src={config.interiorSrc}
-            alt="MAXCure integrated air purification system in an open-plan interior"
-            width={722}
-            height={424}
-            sizes="(min-width: 1280px) 795px, (min-width: 768px) 660px, 390px"
-            priority
-            className="pointer-events-none relative z-10 -top-[2.78%] -left-[4.92%] h-[102.78%] w-[107.18%] max-w-none"
-          />
+          {/* Crossfading interior base images */}
+          {VARIANTS.map((variant) => {
+            const isActive = variant === currentVariant;
+            return (
+              <motion.div
+                key={`interior-${variant}`}
+                initial={false}
+                animate={{ opacity: isActive ? 1 : 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.7,
+                  ease: PREMIUM_EASE,
+                }}
+                className="pointer-events-none absolute -top-[2.78%] -left-[4.92%] z-10 h-[102.78%] w-[107.18%] will-change-[opacity]"
+              >
+                <Image
+                  src={VARIANT_CONFIG[variant].interiorSrc}
+                  alt={
+                    isActive
+                      ? "MAXCure integrated air purification system in an open-plan interior"
+                      : ""
+                  }
+                  width={722}
+                  height={424}
+                  sizes="(min-width: 1280px) 795px, (min-width: 768px) 660px, 390px"
+                  priority
+                  className="size-full max-w-none"
+                />
+              </motion.div>
+            );
+          })}
 
-          <AnimatePresence>
-            {config.videoSrc && !prefersReducedMotion && (
-              <motion.video
-                key={config.videoSrc}
-                ref={heroVideoRef}
-                src={config.videoSrc}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                aria-label={`MAXCure ${currentVariant} animated airflow inside an open-plan interior`}
-                onLoadedData={() => setLoadedVideoSrc(config.videoSrc ?? null)}
-                onCanPlay={() => setLoadedVideoSrc(config.videoSrc ?? null)}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: isVideoReady ? 1 : 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: PREMIUM_EASE }}
-                className="pointer-events-none absolute -top-[2.78%] -left-[4.92%] z-20 h-[102.78%] w-[107.18%] max-w-none object-fill"
-                style={
-                  {
-                    maskImage: `url('${config.interiorSrc}')`,
-                    WebkitMaskImage: `url('${config.interiorSrc}')`,
-                    maskSize: "100% 100%",
-                    WebkitMaskSize: "100% 100%",
-                    maskRepeat: "no-repeat",
-                    WebkitMaskRepeat: "no-repeat",
-                    maskMode: "alpha",
-                  } as CSSProperties
-                }
-              />
-            )}
-          </AnimatePresence>
+          {/* Preloaded, crossfading variant airflow videos */}
+          {!prefersReducedMotion &&
+            VARIANTS.map((variant) => {
+              const variantConfig = VARIANT_CONFIG[variant];
+              if (!variantConfig.videoSrc) return null;
+              const isActive = variant === currentVariant;
+              const isReady = Boolean(readyVideos[variant]);
+              return (
+                <motion.video
+                  key={`video-${variant}`}
+                  ref={(el) => {
+                    videoRefs.current[variant] = el;
+                  }}
+                  src={variantConfig.videoSrc}
+                  autoPlay={isActive}
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-label={`MAXCure ${variant} animated airflow inside an open-plan interior`}
+                  aria-hidden={!isActive}
+                  onLoadedData={() => markVideoReady(variant)}
+                  onCanPlay={() => markVideoReady(variant)}
+                  initial={false}
+                  animate={{ opacity: isActive && isReady ? 1 : 0 }}
+                  transition={{
+                    duration: 0.7,
+                    ease: PREMIUM_EASE,
+                  }}
+                  className="pointer-events-none absolute -top-[2.78%] -left-[4.92%] z-20 h-[102.78%] w-[107.18%] max-w-none object-fill will-change-[opacity]"
+                  style={
+                    {
+                      maskImage: `url('${variantConfig.interiorSrc}')`,
+                      WebkitMaskImage: `url('${variantConfig.interiorSrc}')`,
+                      maskSize: "100% 100%",
+                      WebkitMaskSize: "100% 100%",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskMode: "alpha",
+                    } as CSSProperties
+                  }
+                />
+              );
+            })}
 
           {!prefersReducedMotion && !config.videoSrc && (
             <svg

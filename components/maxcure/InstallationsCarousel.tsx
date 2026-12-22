@@ -79,7 +79,10 @@ export function InstallationsCarousel() {
     >
       <SectionReveal className="px-[22px] md:mx-auto md:max-w-[1040px] md:px-6 md:text-center lg:max-w-[1080px]">
         <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
-          MAXCure in action
+          MAXCure in{" "}
+          <span className="inline-block bg-[#d6f5ff] px-[8px] py-[1px] text-[#153954]">
+            action
+          </span>
         </h2>
         <p className="mt-[10px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mx-auto md:mt-[12px] md:max-w-[540px] md:text-[15.5px]">
           A closer look at how the system integrates into real spaces.

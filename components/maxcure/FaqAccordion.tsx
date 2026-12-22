@@ -44,16 +44,11 @@ export function FaqAccordion() {
       }}
     >
       <div className="w-full md:mx-auto md:max-w-[1040px] lg:max-w-[1080px]">
-        <SectionReveal className="text-center">
-          <p className="text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
-            FREQUENTLY ASKED QUESTIONS
-          </p>
-          <h2 className="mt-[10px] text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
-            Good to know.
+        <SectionReveal className="flex flex-col items-center text-center">
+          <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
+            Frequently Asked{" "}
+            <span className="text-[#1f7cc5]">Questions</span>
           </h2>
-          <p className="mx-auto mt-[10px] max-w-[320px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mt-[12px] md:max-w-[480px] md:text-[15.5px]">
-            Answers on MAXCure, TriCure™ science, and certified safety.
-          </p>
         </SectionReveal>
 
         <SectionReveal
@@ -98,7 +93,7 @@ export function FaqAccordion() {
             id="maxcure-faq-panel"
             role="tabpanel"
             aria-labelledby={`maxcure-faq-tab-${activeTab}`}
-            className="flex flex-col"
+            className="flex flex-col rounded-[22px] border border-[#e2f0fb] bg-white/95 px-5 py-2 shadow-[0_14px_36px_rgba(37,118,186,0.12)] backdrop-blur-md md:px-8 md:py-3"
           >
             {visibleItems.map((item) => {
               const isOpen = openId === item.id;
@@ -111,7 +106,7 @@ export function FaqAccordion() {
               return (
                 <div
                   key={item.id}
-                  className="border-b border-[#cfe3f0] first:border-t"
+                  className="border-b border-[#e6f1fa] last:border-b-0"
                 >
                   <button
                     type="button"
@@ -122,7 +117,7 @@ export function FaqAccordion() {
                     className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-[14px] py-[18px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0985d2]/40 md:gap-5 md:py-[16px]"
                   >
                     <span className="text-[15px] font-semibold leading-[1.5] text-[#153954] md:text-[15px] lg:text-[15.5px]">
-                      {formatBrandText(item.question)}
+                      {formatBrandText(item.question, { inheritColor: true })}
                     </span>
                     <span
                       aria-hidden="true"
@@ -164,7 +159,7 @@ export function FaqAccordion() {
                             </span>
                           )}
                           <p className="text-[14px] font-normal leading-[1.7] text-[#45667d] md:text-[14px] md:leading-[1.7] lg:text-[14.5px]">
-                            {formatBrandText(item.answer)}
+                            {formatBrandText(item.answer, { inheritColor: true })}
                           </p>
                         </div>
                       </motion.div>
@@ -182,6 +177,8 @@ export function FaqAccordion() {
         >
           <Link
             href="/faq"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#c4dff0] bg-white/85 px-5 py-2.5 text-[13px] font-semibold text-[#153954] shadow-xs transition-colors hover:border-[#0985d2]/40 hover:bg-white hover:text-[#0879bd] md:px-5 md:py-2.5 md:text-[13.5px]"
           >
             <span>Explore all questions in our FAQ Hub</span>

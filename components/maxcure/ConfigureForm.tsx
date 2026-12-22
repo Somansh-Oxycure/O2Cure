@@ -41,15 +41,19 @@ type VariantOption = "Help me choose" | "Loop" | "Fresh" | "365";
 interface SpaceOption {
   id: string;
   label: string;
-  zohoSpaceType: "Residential" | "Commercial" | "Education" | "Healthcare" | "Industrial";
+  zohoSpaceType:
+    | "Residential"
+    | "Commercial"
+    | "Education"
+    | "Healthcare"
+    | "Industrial";
 }
 
 interface FieldErrors {
   fullName?: string;
   phone?: string;
-  spaceOption?: string;
-  city?: string;
   email?: string;
+  city?: string;
 }
 
 const VARIANT_OPTIONS: readonly {
@@ -64,10 +68,22 @@ const VARIANT_OPTIONS: readonly {
 
 const RESIDENTIAL_SPACES: readonly SpaceOption[] = [
   { id: "apartment", label: "Apartment / Flat", zohoSpaceType: "Residential" },
-  { id: "villa", label: "Independent House / Villa", zohoSpaceType: "Residential" },
+  {
+    id: "villa",
+    label: "Independent House / Villa",
+    zohoSpaceType: "Residential",
+  },
   { id: "builder-floor", label: "Builder Floor", zohoSpaceType: "Residential" },
-  { id: "under-construction", label: "Under Construction", zohoSpaceType: "Residential" },
-  { id: "other-residential", label: "Other Residential", zohoSpaceType: "Residential" },
+  {
+    id: "under-construction",
+    label: "Under Construction",
+    zohoSpaceType: "Residential",
+  },
+  {
+    id: "other-residential",
+    label: "Other Residential",
+    zohoSpaceType: "Residential",
+  },
 ];
 
 const BUSINESS_SPACES: readonly SpaceOption[] = [
@@ -78,28 +94,17 @@ const BUSINESS_SPACES: readonly SpaceOption[] = [
   { id: "hotel", label: "Hotel / Hospitality", zohoSpaceType: "Commercial" },
   { id: "gym", label: "Gym / Studio", zohoSpaceType: "Commercial" },
   { id: "factory", label: "Factory / Warehouse", zohoSpaceType: "Industrial" },
-  { id: "other-commercial", label: "Other Commercial", zohoSpaceType: "Commercial" },
+  {
+    id: "other-commercial",
+    label: "Other Commercial",
+    zohoSpaceType: "Commercial",
+  },
 ];
-
-const SPACE_SIZE_PRESETS = [
-  "< 1,200 sq.ft",
-  "1,200–2,500",
-  "2,500–5,000",
-  "5,000+ sq.ft",
-] as const;
-
-const AIR_CONCERN_CHIPS = [
-  "Smog & PM2.5",
-  "Stuffy / High CO₂",
-  "Allergies & Dust",
-  "Odours & VOCs",
-  "Germs & Mould",
-] as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputBaseClass =
-  "h-[54px] w-full rounded-2xl border-[1.5px] border-[#D4E4F1] bg-[#F6FAFD] px-4 text-[16px] text-[#153954] outline-none transition-all duration-200 placeholder:text-[#6B859A]/75 focus:border-brand-green focus:bg-white focus:ring-4 focus:ring-brand-green/12 md:h-[44px] md:rounded-xl md:px-3.5 md:text-[14px]";
+  "h-[56px] w-full rounded-2xl border-[1.5px] border-[#cde3f5] bg-[#f8fcff] px-4 text-[16px] text-[#153954] outline-none transition-all duration-200 placeholder:text-[#6B859A]/75 focus:border-[#0ea5e9] focus:bg-white focus:ring-4 focus:ring-[#0ea5e9]/15 md:h-[54px] md:rounded-xl md:px-[18px] md:text-[15px]";
 
 const inputErrorClass = "border-red-400 bg-red-50/30";
 
@@ -119,7 +124,10 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
   useEffect(() => {
     if (!isOpen) return;
     function handleOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setIsOpen(false);
       }
     }
@@ -175,7 +183,7 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
         className={cn(
           inputBaseClass,
           "flex cursor-pointer items-center justify-between text-left",
-          isOpen && "border-brand-green bg-white ring-4 ring-brand-green/12",
+          isOpen && "border-[#0ea5e9] bg-white ring-4 ring-[#0ea5e9]/15",
           invalid && inputErrorClass,
         )}
       >
@@ -184,7 +192,7 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
             aria-hidden
             className={cn(
               "size-4 shrink-0",
-              value ? "text-brand-green" : "text-[#6B859A]/75",
+              value ? "text-[#0ea5e9]" : "text-[#6B859A]/75",
             )}
           />
           <span className={cn("truncate", !value && "text-[#6B859A]/75")}>
@@ -209,7 +217,7 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
                   onChange("");
                 }
               }}
-              className="rounded-full p-1 text-[#52748c] hover:bg-[#EEF5FA] hover:text-[#153954]"
+              className="rounded-full p-1 text-[#52748c] hover:bg-[#e8f6ff] hover:text-[#153954]"
             >
               <X className="size-4" />
             </span>
@@ -218,7 +226,7 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
             aria-hidden
             className={cn(
               "size-5 text-[#52748c] transition-transform duration-200",
-              isOpen && "rotate-180 text-brand-green",
+              isOpen && "rotate-180 text-[#0ea5e9]",
             )}
           />
         </span>
@@ -234,7 +242,7 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl border border-[#D4E4F1] bg-white p-2.5 shadow-[0_18px_44px_-10px_rgba(21,57,84,0.22)]"
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl border border-[#cde3f5] bg-white p-2.5 shadow-[0_18px_44px_-10px_rgba(14,165,233,0.22)]"
           >
             <div className="relative mb-2">
               <Search
@@ -247,7 +255,7 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search city or type custom..."
-                className="h-[46px] w-full rounded-xl border border-[#D4E4F1] bg-[#F6FAFD] pl-10 pr-9 text-[16px] text-[#153954] outline-none placeholder:text-[#6B859A]/75 focus:border-brand-green focus:bg-white"
+                className="h-[46px] w-full rounded-xl border border-[#cde3f5] bg-[#f8fcff] pl-10 pr-9 text-[16px] text-[#153954] outline-none placeholder:text-[#6B859A]/75 focus:border-[#0ea5e9] focus:bg-white"
               />
               {query && (
                 <button
@@ -266,10 +274,12 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
                 <button
                   type="button"
                   onClick={() => selectCity(query.trim())}
-                  className="flex min-h-[44px] w-full items-center gap-2 rounded-xl bg-[#EAF5E4] px-3 py-2 text-left text-[15px] font-medium text-brand-green hover:bg-[#dff0d6]"
+                  className="flex min-h-[44px] w-full items-center gap-2 rounded-xl bg-[#e8f6ff] px-3 py-2 text-left text-[15px] font-medium text-[#0284c7] hover:bg-[#d8effd]"
                 >
-                  <MapPin className="size-4 shrink-0" aria-hidden />
-                  <span className="truncate">Use &ldquo;{query.trim()}&rdquo;</span>
+                  <MapPin className="size-4 shrink-0 text-[#0ea5e9]" aria-hidden />
+                  <span className="truncate">
+                    Use &ldquo;{query.trim()}&rdquo;
+                  </span>
                 </button>
               )}
 
@@ -279,7 +289,8 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
                 </p>
               ) : (
                 filteredCities.map((cityItem) => {
-                  const selected = value.toLowerCase() === cityItem.toLowerCase();
+                  const selected =
+                    value.toLowerCase() === cityItem.toLowerCase();
                   return (
                     <button
                       key={cityItem}
@@ -290,13 +301,16 @@ function BigCityCombobox({ id, value, onChange, invalid }: CityComboboxProps) {
                       className={cn(
                         "flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[15px] transition-colors",
                         selected
-                          ? "bg-[#EAF5E4] font-semibold text-brand-green"
-                          : "text-[#153954] hover:bg-[#F1F6FA]",
+                          ? "bg-[#e8f6ff] font-semibold text-[#0284c7]"
+                          : "text-[#153954] hover:bg-[#f0f9ff]",
                       )}
                     >
                       <span className="truncate">{cityItem}</span>
                       {selected && (
-                        <Check className="size-4 shrink-0 text-brand-green" aria-hidden />
+                        <Check
+                          className="size-4 shrink-0 text-[#0ea5e9]"
+                          aria-hidden
+                        />
                       )}
                     </button>
                   );
@@ -315,8 +329,8 @@ export interface ConfigureFormProps {
 }
 
 /**
- * Section 13: O2Cure-standard Consultation Lead Form for MAXCure,
- * engineered for effortless mobile & desktop interaction and wired to Zoho CRM.
+ * Section 13: Decluttered, centered MAXCure Consultation Lead Form
+ * wired to Zoho CRM with minimal friction and bright sky-blue accents.
  */
 export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
   const uid = useId();
@@ -328,12 +342,11 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
   );
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [spaceOption, setSpaceOption] = useState("");
-  const [city, setCity] = useState("");
   const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
+  const [city, setCity] = useState("");
+  const [spaceOption, setSpaceOption] = useState("");
   const [spaceSize, setSpaceSize] = useState("");
-  const [selectedConcerns, setSelectedConcerns] = useState<string[]>([]);
+  const [company, setCompany] = useState("");
   const [notes, setNotes] = useState("");
 
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -352,30 +365,11 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
   const handleSegmentChange = (next: Segment) => {
     setSegment(next);
     setSpaceOption("");
-    setErrors((prev) => ({
-      ...prev,
-      spaceOption: undefined,
-      email: undefined,
-    }));
     setSubmitError(null);
   };
 
-  const toggleConcern = (concern: string) => {
-    setSelectedConcerns((prev) =>
-      prev.includes(concern)
-        ? prev.filter((item) => item !== concern)
-        : [...prev, concern],
-    );
-  };
-
   const scrollToFirstError = (nextErrors: FieldErrors) => {
-    const order: (keyof FieldErrors)[] = [
-      "fullName",
-      "phone",
-      "spaceOption",
-      "city",
-      "email",
-    ];
+    const order: (keyof FieldErrors)[] = ["fullName", "phone", "email", "city"];
     const firstKey = order.find((k) => Boolean(nextErrors[k]));
     if (!firstKey || typeof document === "undefined") return;
     const el = document.getElementById(`${uid}-${firstKey}`);
@@ -402,16 +396,13 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
     if (nationalDigits.length !== 10) {
       nextErrors.phone = "Please enter a valid 10-digit mobile number.";
     }
-    if (!selectedSpace) {
-      nextErrors.spaceOption = "Choose your space type.";
+    if (!trimmedEmail) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      nextErrors.email = "Please enter a valid email address.";
     }
     if (!trimmedCity) {
       nextErrors.city = "Add your city so we send the nearest engineer.";
-    }
-    if (segment === "b2b" && !trimmedEmail) {
-      nextErrors.email = "Please enter your work email address.";
-    } else if (trimmedEmail && !EMAIL_PATTERN.test(trimmedEmail)) {
-      nextErrors.email = "Please enter a valid email address.";
     }
 
     setErrors(nextErrors);
@@ -422,8 +413,6 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
       return;
     }
 
-    if (!selectedSpace) return;
-
     setSubmitState("submitting");
 
     const params =
@@ -432,18 +421,25 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
         : null;
     const gclid = params?.get("gclid") ?? "";
     const utmParts = [
-      params?.get("utm_source") ? `utm_source=${params.get("utm_source")}` : null,
-      params?.get("utm_campaign") ? `utm_campaign=${params.get("utm_campaign")}` : null,
-      params?.get("utm_content") ? `utm_content=${params.get("utm_content")}` : null,
+      params?.get("utm_source")
+        ? `utm_source=${params.get("utm_source")}`
+        : null,
+      params?.get("utm_campaign")
+        ? `utm_campaign=${params.get("utm_campaign")}`
+        : null,
+      params?.get("utm_content")
+        ? `utm_content=${params.get("utm_content")}`
+        : null,
     ].filter(Boolean);
+
+    const resolvedSpaceType =
+      selectedSpace?.zohoSpaceType ??
+      (segment === "b2b" ? "Commercial" : "Residential");
 
     const descriptionParts = [
       `MAXCure consultation enquiry — Variant: ${variant}`,
-      `Space type: ${selectedSpace.label}`,
+      selectedSpace ? `Space type: ${selectedSpace.label}` : null,
       spaceSize.trim() ? `Space size: ${spaceSize.trim()}` : null,
-      selectedConcerns.length > 0
-        ? `Concerns: ${selectedConcerns.join(", ")}`
-        : null,
       notes.trim() ? `Notes: ${notes.trim()}` : null,
       utmParts.length > 0 ? `UTM: ${utmParts.join(" | ")}` : null,
     ].filter(Boolean);
@@ -457,14 +453,12 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
         body: JSON.stringify({
           fullName: trimmedName,
           phone: formatZohoPhone(nationalDigits),
-          email: trimmedEmail || undefined,
+          email: trimmedEmail,
           company: segment === "b2b" ? company.trim() || undefined : undefined,
-          environment: selectedSpace.label,
-          spaceType: selectedSpace.zohoSpaceType,
+          environment: selectedSpace?.label || undefined,
+          spaceType: resolvedSpaceType,
           city: trimmedCity,
           clientType: segment,
-          primaryAirConcern:
-            selectedConcerns.length > 0 ? selectedConcerns.join(", ") : undefined,
           leadSource: "MAXCure Landing Page (/maxcure)",
           pagePath: "/maxcure",
           problemDescription: descriptionParts.join(" | "),
@@ -491,7 +485,7 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
           event: "maxcure_form_submitted",
           segment,
           variant,
-          spaceType: selectedSpace.label,
+          spaceType: selectedSpace?.label || resolvedSpaceType,
           city: trimmedCity,
         });
       }
@@ -511,120 +505,41 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
     setVariant("Help me choose");
     setFullName("");
     setPhone("");
-    setSpaceOption("");
-    setCity("");
     setEmail("");
-    setCompany("");
+    setCity("");
+    setSpaceOption("");
     setSpaceSize("");
-    setSelectedConcerns([]);
+    setCompany("");
     setNotes("");
     setErrors({});
     setSubmitError(null);
     setSubmitState("idle");
   };
 
-  const selectedVariantInfo = VARIANT_OPTIONS.find(
-    (item) => item.value === variant,
-  );
-  const selectedSpaceLabel = spaceChoices.find(
-    (s) => s.id === spaceOption,
-  )?.label;
-
   return (
     <section
       id="configure-maxcure"
       aria-label="Configure your MAXCure"
-      className="w-full scroll-mt-[84px] px-4 py-16 md:px-6 md:py-16 lg:py-20"
-      style={{
-        backgroundImage:
-          "linear-gradient(115.8deg, #f7fbff 0%, #eaf6ff 71.43%)",
-      }}
+      className="w-full scroll-mt-[84px] bg-white px-4 py-20 md:px-6 md:py-24 lg:py-28"
     >
-      <div className="w-full md:mx-auto md:grid md:max-w-[1040px] md:grid-cols-12 md:items-start md:gap-10 lg:max-w-[1080px] lg:gap-12">
-        <SectionReveal className="md:col-span-5 md:sticky md:top-[96px] md:text-left">
-          <p className="text-[11px] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-[#0879bd] md:text-[12px]">
-            TAILORED TO YOUR SPACE
-          </p>
-          <h2 className="mt-[10px] text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
-            Book a free
-            <span className="block">consultation.</span>
+      <div className="mx-auto w-full max-w-[1040px] lg:max-w-[1080px]">
+        <SectionReveal className="text-center">
+          <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
+            Book a free{" "}
+            <span className="inline-block bg-[#d6f5ff] px-[8px] py-[1px] text-[#153954]">
+              consultation.
+            </span>
           </h2>
-          <p className="mt-[10px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mx-0 md:mt-[12px] md:max-w-[400px] md:text-[15.5px]">
+          <p className="mx-auto mt-[10px] max-w-[520px] text-[14.5px] font-normal leading-[1.6] text-[#52748c] md:mt-[12px] md:text-[15.5px]">
             {formatBrandText(
-              "A certified O₂Cure air quality engineer will reach out within 24 hours — free, zero obligation.",
+              "A certified O₂Cure air quality engineer will call you within 24 hours.",
+              { inheritColor: true },
             )}
           </p>
-
-          {/* Desktop-only live configuration summary & engineering promise */}
-          <div className="hidden md:mt-7 md:flex md:flex-col md:gap-5">
-            <div className="rounded-2xl border border-white/90 bg-white/80 p-5 shadow-[0_14px_34px_-18px_rgba(21,57,84,0.16)] backdrop-blur-md">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#0879bd]">
-                YOUR CONFIGURATION
-              </p>
-              <div className="mt-2 flex items-baseline justify-between gap-3">
-                <p className="text-[18px] font-bold tracking-[-0.02em] text-[#153954]">
-                  {variant === "Help me choose"
-                    ? "Expert-guided selection"
-                    : `MAXCure ${variant}`}
-                </p>
-                {selectedVariantInfo && (
-                  <span className="text-[12px] font-medium text-[#52748c]">
-                    {selectedVariantInfo.subtitle}
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#e6f3fc] px-3 py-1 text-[11.5px] font-semibold text-[#0879bd]">
-                  {segment === "b2b" ? "Business" : "Residential"}
-                </span>
-                {selectedSpaceLabel && (
-                  <span className="inline-flex items-center rounded-full bg-[#f1f6fa] px-3 py-1 text-[11.5px] font-medium text-[#153954]">
-                    {selectedSpaceLabel}
-                  </span>
-                )}
-                {city && (
-                  <span className="inline-flex items-center rounded-full bg-[#f1f6fa] px-3 py-1 text-[11.5px] font-medium text-[#153954]">
-                    {city}
-                  </span>
-                )}
-                {spaceSize && (
-                  <span className="inline-flex items-center rounded-full bg-[#EAF5E4] px-3 py-1 text-[11.5px] font-semibold text-brand-green">
-                    {spaceSize}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <ul className="flex flex-col gap-3 text-[13.5px] leading-[1.45] text-[#334e68]">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EAF5E4] text-brand-green">
-                  <Check className="size-3 stroke-[2.75]" aria-hidden />
-                </span>
-                <span>Free engineering site assessment &amp; custom sizing</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EAF5E4] text-brand-green">
-                  <Check className="size-3 stroke-[2.75]" aria-hidden />
-                </span>
-                <span>
-                  {formatBrandText(
-                    "Direct callback from a certified O₂Cure engineer within 24 hours",
-                  )}
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EAF5E4] text-brand-green">
-                  <Check className="size-3 stroke-[2.75]" aria-hidden />
-                </span>
-                <span>500+ spaces · 25+ cities · Indoor AQI under 50</span>
-              </li>
-            </ul>
-          </div>
         </SectionReveal>
 
-        <SectionReveal delay={0.08} className="md:col-span-7">
-          <div className="mt-6 rounded-[28px] border border-[#d6e9f7] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(21,57,84,0.18),0_2px_8px_rgba(0,0,0,0.04)] md:mt-0 md:rounded-[24px] md:border-white/90 md:bg-white/95 md:p-7 md:shadow-[0_22px_54px_-22px_rgba(21,57,84,0.18)] md:backdrop-blur-md lg:p-8">
+        <SectionReveal delay={0.08}>
+          <div className="mt-10 rounded-[26px] border border-[#cde8fb] bg-white p-8 shadow-[0_22px_54px_-22px_rgba(14,165,233,0.22),0_2px_10px_rgba(14,165,233,0.06)] md:mt-12 md:p-12 lg:p-14">
             <AnimatePresence mode="wait">
               {submitState === "success" ? (
                 <motion.div
@@ -638,10 +553,10 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
                   }}
                   className="flex flex-col items-center py-6 text-center"
                 >
-                  <div className="flex size-16 items-center justify-center rounded-full bg-[#EAF5E4]">
+                  <div className="flex size-16 items-center justify-center rounded-full bg-[#e0f4ff]">
                     <CheckCircle2
                       aria-hidden="true"
-                      className="size-9 text-brand-green"
+                      className="size-9 text-[#0ea5e9]"
                     />
                   </div>
                   <h3 className="mt-4 text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-[#153954]">
@@ -650,6 +565,7 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
                   <p className="mt-2.5 max-w-[300px] text-[15px] font-normal leading-[1.6] text-[#52748c] md:max-w-[420px]">
                     {formatBrandText(
                       `Thank you, ${submittedName}. A certified O₂Cure air quality engineer will reach out within 24 hours.`,
+                      { inheritColor: true },
                     )}
                   </p>
 
@@ -666,27 +582,26 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-[14px] font-semibold text-[#52748c] transition-colors hover:bg-[#F1F6FA] hover:text-[#153954]"
+                    className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-[14px] font-semibold text-[#52748c] transition-colors hover:bg-[#f0f9ff] hover:text-[#153954]"
                   >
                     Send another request
                   </button>
                 </motion.div>
               ) : (
-              <motion.form
-                key="form"
-                onSubmit={handleSubmit}
-                noValidate
-                initial={false}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex flex-col gap-5 md:gap-4"
-              >
-                {/* Segment Toggle */}
-                <div>
+                <motion.form
+                  key="form"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  initial={false}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex flex-col gap-8 md:gap-9"
+                >
+                  {/* Compact Segment Toggle */}
                   <div
                     role="radiogroup"
                     aria-label="Space category"
-                    className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#EEF5FA] p-1.5 md:rounded-xl md:p-1"
+                    className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#eef8ff] p-1.5 md:rounded-xl md:p-1"
                   >
                     {(
                       [
@@ -703,9 +618,9 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
                           aria-checked={active}
                           onClick={() => handleSegmentChange(id)}
                           className={cn(
-                            "flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl border text-[14px] font-semibold transition-all duration-200 md:min-h-[40px] md:rounded-lg md:text-[13px]",
+                            "flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-xl border text-[14px] font-semibold transition-all duration-200 md:min-h-[48px] md:rounded-lg md:text-[14px]",
                             active
-                              ? "border-brand-green/35 bg-white text-brand-green shadow-sm"
+                              ? "border-[#7dd3fc] bg-white text-[#0284c7] shadow-sm"
                               : "border-transparent text-[#52748c] hover:text-[#153954]",
                           )}
                         >
@@ -715,432 +630,407 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
                       );
                     })}
                   </div>
-                </div>
 
-                {/* Variant Selector (2x2 mobile, 4-col row on desktop) */}
-                <div>
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="block text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]">
-                      Preferred MAXCure Variant
-                    </span>
-                    {syncedVariant && variant === syncedVariant && (
-                      <span className="rounded-full bg-[#dff1fd] px-2 py-0.5 text-[10px] font-medium text-[#0879bd]">
-                        Synced from your selection
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    role="radiogroup"
-                    aria-label="Preferred MAXCure Variant"
-                    className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-2"
-                  >
-                    {VARIANT_OPTIONS.map((item) => {
-                      const selected = variant === item.value;
-                      return (
-                        <button
-                          key={item.value}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() => setVariant(item.value)}
-                          className={cn(
-                            "relative flex min-h-[68px] cursor-pointer flex-col justify-center rounded-2xl border-[1.5px] px-3.5 py-3 text-left transition-all duration-200 md:min-h-[58px] md:rounded-xl md:px-2.5 md:py-2",
-                            selected
-                              ? "border-brand-green bg-[#EAF5E4]/65 shadow-[0_6px_18px_-8px_rgba(58,125,42,0.35)]"
-                              : "border-[#D4E4F1] bg-[#F6FAFD] hover:border-[#9ec3de] hover:bg-white",
-                          )}
-                        >
-                          <div className="flex items-center justify-between gap-1.5">
-                            <span
-                              className={cn(
-                                "text-[14px] font-bold leading-tight md:text-[12.5px]",
-                                selected ? "text-brand-green" : "text-[#153954]",
-                              )}
-                            >
-                              {item.value}
-                            </span>
-                            {selected && (
-                              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-green text-white md:size-4">
-                                <Check className="size-3" aria-hidden />
-                              </span>
-                            )}
-                          </div>
-                          <span className="mt-1 text-[12px] leading-tight text-[#52748c] md:text-[10.5px]">
-                            {item.subtitle}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Core contact & space fields (2-col on desktop) */}
-                <div className="flex flex-col gap-5 md:grid md:grid-cols-2 md:gap-3.5">
-                  {/* Full Name */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor={`${uid}-fullName`}
-                      className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
-                    >
-                      Full Name <span className="text-brand-green">*</span>
-                    </label>
-                    <input
-                      id={`${uid}-fullName`}
-                      name="fullName"
-                      type="text"
-                      autoComplete="name"
-                      required
-                      value={fullName}
-                      onChange={(e) => {
-                        setFullName(e.target.value);
-                        if (errors.fullName) {
-                          setErrors((prev) => ({ ...prev, fullName: undefined }));
-                        }
-                      }}
-                      placeholder="e.g. Rahul Sharma"
-                      aria-invalid={!!errors.fullName}
-                      className={cn(inputBaseClass, errors.fullName && inputErrorClass)}
-                    />
-                    {errors.fullName && (
-                      <p role="alert" className="pl-1 text-[13px] font-medium text-red-600">
-                        {errors.fullName}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Phone Number */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor={`${uid}-phone`}
-                      className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
-                    >
-                      Phone Number <span className="text-brand-green">*</span>
-                    </label>
-                    <div className="relative">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-4 top-1/2 flex -translate-y-1/2 select-none items-center gap-2 text-[15px] font-semibold text-[#153954]/80 md:left-3.5 md:text-[13.5px]"
-                      >
-                        <span>+91</span>
-                        <span className="h-5 w-px bg-[#C7D9E7]" />
-                      </span>
-                      <input
-                        id={`${uid}-phone`}
-                        name="phone"
-                        type="tel"
-                        inputMode="numeric"
-                        autoComplete="tel-national"
-                        required
-                        value={phone}
-                        onChange={(e) => {
-                          setPhone(sanitizeIndianPhoneInput(e.target.value));
-                          if (errors.phone) {
-                            setErrors((prev) => ({ ...prev, phone: undefined }));
-                          }
-                        }}
-                        placeholder="98765 43210"
-                        aria-invalid={!!errors.phone}
-                        className={cn(
-                          inputBaseClass,
-                          "pl-[4.25rem] md:pl-[3.8rem]",
-                          errors.phone && inputErrorClass,
-                        )}
-                      />
-                    </div>
-                    {errors.phone && (
-                      <p role="alert" className="pl-1 text-[13px] font-medium text-red-600">
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Space Type */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor={`${uid}-spaceOption`}
-                      className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
-                    >
-                      Space Type <span className="text-brand-green">*</span>
-                    </label>
-                    <div className="relative">
-                      <select
-                        id={`${uid}-spaceOption`}
-                        name="spaceOption"
-                        value={spaceOption}
-                        onChange={(e) => {
-                          setSpaceOption(e.target.value);
-                          if (errors.spaceOption) {
-                            setErrors((prev) => ({ ...prev, spaceOption: undefined }));
-                          }
-                        }}
-                        aria-invalid={!!errors.spaceOption}
-                        className={cn(
-                          inputBaseClass,
-                          "cursor-pointer appearance-none pr-11 md:pr-9",
-                          !spaceOption && "text-[#6B859A]/75",
-                          errors.spaceOption && inputErrorClass,
-                        )}
-                      >
-                        <option value="">Select space type</option>
-                        {spaceChoices.map((opt) => (
-                          <option key={opt.id} value={opt.id} className="text-[#153954]">
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-[#52748c] md:right-3 md:size-4"
-                      />
-                    </div>
-                    {errors.spaceOption && (
-                      <p role="alert" className="pl-1 text-[13px] font-medium text-red-600">
-                        {errors.spaceOption}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* City / Area */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor={`${uid}-city`}
-                      className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
-                    >
-                      City / Area <span className="text-brand-green">*</span>
-                    </label>
-                    <BigCityCombobox
-                      id={`${uid}-city`}
-                      value={city}
-                      invalid={!!errors.city}
-                      onChange={(nextCity) => {
-                        setCity(nextCity);
-                        if (errors.city) {
-                          setErrors((prev) => ({ ...prev, city: undefined }));
-                        }
-                      }}
-                    />
-                    {errors.city && (
-                      <p role="alert" className="pl-1 text-[13px] font-medium text-red-600">
-                        {errors.city}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email */}
-                  <div
-                    className={cn(
-                      "flex flex-col gap-1.5",
-                      segment === "b2c" && "md:col-span-2",
-                    )}
-                  >
-                    <label
-                      htmlFor={`${uid}-email`}
-                      className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
-                    >
-                      {segment === "b2b" ? (
-                        <>
-                          Work Email <span className="text-brand-green">*</span>
-                        </>
-                      ) : (
-                        <>
-                          Email Address{" "}
-                          <span className="font-normal text-[#6B859A]">(Optional)</span>
-                        </>
-                      )}
-                    </label>
-                    <input
-                      id={`${uid}-email`}
-                      name="email"
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      required={segment === "b2b"}
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        if (errors.email) {
-                          setErrors((prev) => ({ ...prev, email: undefined }));
-                        }
-                      }}
-                      placeholder={
-                        segment === "b2b" ? "name@company.com" : "e.g. rahul@example.com"
-                      }
-                      aria-invalid={!!errors.email}
-                      className={cn(inputBaseClass, errors.email && inputErrorClass)}
-                    />
-                    {errors.email && (
-                      <p role="alert" className="pl-1 text-[13px] font-medium text-red-600">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Organisation Name (Business only) */}
-                  {segment === "b2b" && (
-                    <div className="flex flex-col gap-1.5">
+                  {/* Core 4 Mandatory Fields */}
+                  <div className="flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-x-7 md:gap-y-6">
+                    {/* Full Name */}
+                    <div className="flex flex-col gap-2.5">
                       <label
-                        htmlFor={`${uid}-company`}
-                        className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
+                        htmlFor={`${uid}-fullName`}
+                        className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
                       >
-                        Organisation Name{" "}
-                        <span className="font-normal text-[#6B859A]">(Optional)</span>
+                        Full Name <span className="text-[#0ea5e9]">*</span>
                       </label>
                       <input
-                        id={`${uid}-company`}
-                        name="company"
+                        id={`${uid}-fullName`}
+                        name="fullName"
                         type="text"
-                        autoComplete="organization"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Company, school, or clinic name"
+                        autoComplete="name"
+                        required
+                        value={fullName}
+                        onChange={(e) => {
+                          setFullName(e.target.value);
+                          if (errors.fullName) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              fullName: undefined,
+                            }));
+                          }
+                        }}
+                        placeholder="e.g. Rahul Sharma"
+                        aria-invalid={!!errors.fullName}
+                        className={cn(
+                          inputBaseClass,
+                          errors.fullName && inputErrorClass,
+                        )}
+                      />
+                      {errors.fullName && (
+                        <p
+                          role="alert"
+                          className="pl-1 text-[13px] font-medium text-red-600"
+                        >
+                          {errors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Phone Number */}
+                    <div className="flex flex-col gap-2.5">
+                      <label
+                        htmlFor={`${uid}-phone`}
+                        className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                      >
+                        Phone Number <span className="text-[#0ea5e9]">*</span>
+                      </label>
+                      <div className="relative">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-4 top-1/2 flex -translate-y-1/2 select-none items-center gap-2 text-[15px] font-semibold text-[#153954]/80 md:left-3.5 md:text-[13.5px]"
+                        >
+                          <span>+91</span>
+                          <span className="h-5 w-px bg-[#cde3f5]" />
+                        </span>
+                        <input
+                          id={`${uid}-phone`}
+                          name="phone"
+                          type="tel"
+                          inputMode="numeric"
+                          autoComplete="tel-national"
+                          required
+                          value={phone}
+                          onChange={(e) => {
+                            setPhone(sanitizeIndianPhoneInput(e.target.value));
+                            if (errors.phone) {
+                              setErrors((prev) => ({
+                                ...prev,
+                                phone: undefined,
+                              }));
+                            }
+                          }}
+                          placeholder="98765 43210"
+                          aria-invalid={!!errors.phone}
+                          className={cn(
+                            inputBaseClass,
+                            "pl-[4.25rem] md:pl-[3.8rem]",
+                            errors.phone && inputErrorClass,
+                          )}
+                        />
+                      </div>
+                      {errors.phone && (
+                        <p
+                          role="alert"
+                          className="pl-1 text-[13px] font-medium text-red-600"
+                        >
+                          {errors.phone}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Email Address (Mandatory for both) */}
+                    <div className="flex flex-col gap-2.5">
+                      <label
+                        htmlFor={`${uid}-email`}
+                        className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                      >
+                        Email Address <span className="text-[#0ea5e9]">*</span>
+                      </label>
+                      <input
+                        id={`${uid}-email`}
+                        name="email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        required
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (errors.email) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              email: undefined,
+                            }));
+                          }
+                        }}
+                        placeholder={
+                          segment === "b2b"
+                            ? "name@company.com"
+                            : "e.g. rahul@example.com"
+                        }
+                        aria-invalid={!!errors.email}
+                        className={cn(
+                          inputBaseClass,
+                          errors.email && inputErrorClass,
+                        )}
+                      />
+                      {errors.email && (
+                        <p
+                          role="alert"
+                          className="pl-1 text-[13px] font-medium text-red-600"
+                        >
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* City / Area */}
+                    <div className="flex flex-col gap-2.5">
+                      <label
+                        htmlFor={`${uid}-city`}
+                        className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                      >
+                        City / Area <span className="text-[#0ea5e9]">*</span>
+                      </label>
+                      <BigCityCombobox
+                        id={`${uid}-city`}
+                        value={city}
+                        invalid={!!errors.city}
+                        onChange={(nextCity) => {
+                          setCity(nextCity);
+                          if (errors.city) {
+                            setErrors((prev) => ({ ...prev, city: undefined }));
+                          }
+                        }}
+                      />
+                      {errors.city && (
+                        <p
+                          role="alert"
+                          className="pl-1 text-[13px] font-medium text-red-600"
+                        >
+                          {errors.city}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Optional Space Details */}
+                  <div className="flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-x-7 md:gap-y-6">
+                    {/* Space Type (Optional) */}
+                    <div className="flex flex-col gap-2.5">
+                      <label
+                        htmlFor={`${uid}-spaceOption`}
+                        className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                      >
+                        Space Type{" "}
+                        <span className="font-normal text-[#6B859A]">
+                          (Optional)
+                        </span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          id={`${uid}-spaceOption`}
+                          name="spaceOption"
+                          value={spaceOption}
+                          onChange={(e) => setSpaceOption(e.target.value)}
+                          className={cn(
+                            inputBaseClass,
+                            "cursor-pointer appearance-none pr-11 md:pr-9",
+                            !spaceOption && "text-[#6B859A]/75",
+                          )}
+                        >
+                          <option value="">Select space type</option>
+                          {spaceChoices.map((opt) => (
+                            <option
+                              key={opt.id}
+                              value={opt.id}
+                              className="text-[#153954]"
+                            >
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-[#52748c] md:right-3 md:size-4"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Approx. Space Size (Plain text box, Optional) */}
+                    <div className="flex flex-col gap-2.5">
+                      <label
+                        htmlFor={`${uid}-spaceSize`}
+                        className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                      >
+                        Approx. Space Size{" "}
+                        <span className="font-normal text-[#6B859A]">
+                          (Optional)
+                        </span>
+                      </label>
+                      <input
+                        id={`${uid}-spaceSize`}
+                        name="spaceSize"
+                        type="text"
+                        value={spaceSize}
+                        onChange={(e) => setSpaceSize(e.target.value)}
+                        placeholder="e.g. 1,800 sq. ft."
                         className={inputBaseClass}
                       />
                     </div>
-                  )}
-                </div>
 
-                {/* Approx. Space Size */}
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor={`${uid}-spaceSize`}
-                    className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
-                  >
-                    Approx. Space Size{" "}
-                    <span className="font-normal text-[#6B859A]">(Optional)</span>
-                  </label>
-                  <div className="flex flex-col gap-2 md:grid md:grid-cols-[1fr_170px] md:items-center md:gap-2.5">
-                    <div className="flex flex-wrap gap-2 md:gap-1.5">
-                      {SPACE_SIZE_PRESETS.map((preset) => {
-                        const active = spaceSize === preset;
+                    {/* Organisation Name (Business only, Optional) */}
+                    {segment === "b2b" && (
+                      <div className="flex flex-col gap-2.5 md:col-span-2">
+                        <label
+                          htmlFor={`${uid}-company`}
+                          className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                        >
+                          Organisation Name{" "}
+                          <span className="font-normal text-[#6B859A]">
+                            (Optional)
+                          </span>
+                        </label>
+                        <input
+                          id={`${uid}-company`}
+                          name="company"
+                          type="text"
+                          autoComplete="organization"
+                          value={company}
+                          onChange={(e) => setCompany(e.target.value)}
+                          placeholder="Company, school, or clinic name"
+                          className={inputBaseClass}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Issue / Requirement Textarea */}
+                  <div className="flex flex-col gap-2.5">
+                    <label
+                      htmlFor={`${uid}-notes`}
+                      className="text-[13.5px] font-semibold text-[#153954] md:text-[13px]"
+                    >
+                      Tell us your problem{" "}
+                      <span className="font-normal text-[#6B859A]">
+                        (Optional)
+                      </span>
+                    </label>
+                    <textarea
+                      id={`${uid}-notes`}
+                      name="notes"
+                      rows={3}
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder="Tell us about any air quality issue you're facing or anything specific about your space..."
+                      className="min-h-[124px] w-full resize-y rounded-2xl border-[1.5px] border-[#cde3f5] bg-[#f8fcff] p-4 text-[16px] leading-[1.55] text-[#153954] outline-none transition-all duration-200 placeholder:text-[#6B859A]/75 focus:border-[#0ea5e9] focus:bg-white focus:ring-4 focus:ring-[#0ea5e9]/15 md:min-h-[120px] md:rounded-xl md:p-[18px] md:text-[15px]"
+                    />
+                  </div>
+
+                  {/* Preferred Variant Selector (bottom, right above Submit) */}
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="block text-[13.5px] font-semibold text-[#153954] md:text-[13px]">
+                        Preferred MAXCure Variant
+                      </span>
+                      {syncedVariant && variant === syncedVariant && (
+                        <span className="rounded-full bg-[#e8f6ff] px-2.5 py-0.5 text-[10.5px] font-medium text-[#0284c7]">
+                          Synced from your selection
+                        </span>
+                      )}
+                    </div>
+                    <div
+                      role="radiogroup"
+                      aria-label="Preferred MAXCure Variant"
+                      className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-3"
+                    >
+                      {VARIANT_OPTIONS.map((item) => {
+                        const selected = variant === item.value;
                         return (
                           <button
-                            key={preset}
+                            key={item.value}
                             type="button"
-                            onClick={() => setSpaceSize(active ? "" : preset)}
+                            role="radio"
+                            aria-checked={selected}
+                            onClick={() => setVariant(item.value)}
                             className={cn(
-                              "min-h-[38px] cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 md:min-h-[32px] md:px-2.5 md:py-1 md:text-[12px]",
-                              active
-                                ? "border-brand-green bg-[#EAF5E4] text-brand-green"
-                                : "border-[#D4E4F1] bg-[#F6FAFD] text-[#45667d] hover:border-[#9ec3de] hover:text-[#153954]",
+                              "relative flex min-h-[76px] cursor-pointer flex-col justify-center rounded-2xl border-[1.5px] px-4 py-3.5 text-left transition-all duration-200 md:min-h-[72px] md:rounded-xl md:px-3.5 md:py-3",
+                              selected
+                                ? "border-[#0ea5e9] bg-[#f0f9ff] shadow-[0_6px_18px_-8px_rgba(14,165,233,0.35)]"
+                                : "border-[#cde3f5] bg-[#f8fcff] hover:border-[#7dd3fc] hover:bg-white",
                             )}
                           >
-                            {preset}
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span
+                                className={cn(
+                                  "text-[13.5px] font-bold leading-tight md:text-[12.5px]",
+                                  selected
+                                    ? "text-[#0284c7]"
+                                    : "text-[#153954]",
+                                )}
+                              >
+                                {item.value}
+                              </span>
+                              {selected && (
+                                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0ea5e9] text-white md:size-4">
+                                  <Check className="size-3" aria-hidden />
+                                </span>
+                              )}
+                            </div>
+                            <span className="mt-1 text-[11.5px] leading-tight text-[#52748c] md:text-[10.5px]">
+                              {item.subtitle}
+                            </span>
                           </button>
                         );
                       })}
                     </div>
-                    <input
-                      id={`${uid}-spaceSize`}
-                      name="spaceSize"
-                      type="text"
-                      value={spaceSize}
-                      onChange={(e) => setSpaceSize(e.target.value)}
-                      placeholder="Or enter approx. sq. ft."
-                      className={inputBaseClass}
-                    />
                   </div>
-                </div>
 
-                {/* Air Quality Concerns & Notes */}
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor={`${uid}-notes`}
-                    className="text-[13.5px] font-semibold text-[#153954] md:text-[12.5px]"
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-center text-[14px] font-medium text-red-700"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
+                  {/* Primary Bright Sky-Blue CTA */}
+                  <button
+                    type="submit"
+                    disabled={submitState === "submitting"}
+                    className="group relative mt-2 inline-flex h-[58px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#0985d2] to-[#0284c7] px-6 text-[15.5px] font-bold text-white shadow-[0_14px_30px_-10px_rgba(14,165,233,0.55)] transition-all duration-300 hover:from-[#38bdf8] hover:via-[#0ea5e9] hover:to-[#0985d2] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-65 md:h-[54px] md:text-[15px]"
                   >
-                    Air Quality Concerns{" "}
-                    <span className="font-normal text-[#6B859A]">(Optional)</span>
-                  </label>
-                  <div className="flex flex-wrap gap-2 md:gap-1.5">
-                    {AIR_CONCERN_CHIPS.map((concern) => {
-                      const active = selectedConcerns.includes(concern);
-                      return (
-                        <button
-                          key={concern}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggleConcern(concern)}
-                          className={cn(
-                            "min-h-[38px] cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 md:min-h-[32px] md:px-2.5 md:py-1 md:text-[12px]",
-                            active
-                              ? "border-brand-green bg-[#EAF5E4] text-brand-green"
-                              : "border-[#D4E4F1] bg-[#F6FAFD] text-[#45667d] hover:border-[#9ec3de] hover:text-[#153954]",
-                          )}
-                        >
-                          {concern}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <textarea
-                    id={`${uid}-notes`}
-                    name="notes"
-                    rows={3}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Tell us anything specific about your space..."
-                    className="min-h-[96px] w-full resize-y rounded-2xl border-[1.5px] border-[#D4E4F1] bg-[#F6FAFD] p-4 text-[16px] leading-[1.55] text-[#153954] outline-none transition-all duration-200 placeholder:text-[#6B859A]/75 focus:border-brand-green focus:bg-white focus:ring-4 focus:ring-brand-green/12 md:min-h-[68px] md:rounded-xl md:p-3 md:text-[14px]"
-                  />
-                </div>
+                    {submitState !== "submitting" && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full"
+                      />
+                    )}
+                    {submitState === "submitting" ? (
+                      <>
+                        <Loader2
+                          aria-hidden="true"
+                          className="relative size-5 animate-spin"
+                        />
+                        <span className="relative">Submitting...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="relative">
+                          {segment === "b2b"
+                            ? "Request Engineering Consultation"
+                            : "Request Free Consultation"}
+                        </span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="relative size-5 transition-transform duration-300 group-hover:translate-x-0.5"
+                        />
+                      </>
+                    )}
+                  </button>
 
-                {submitError && (
-                  <p
-                    role="alert"
-                    className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-center text-[14px] font-medium text-red-700"
-                  >
-                    {submitError}
-                  </p>
-                )}
-
-                {/* Single Primary O2Cure Brand Green CTA */}
-                <button
-                  type="submit"
-                  disabled={submitState === "submitting"}
-                  className="group relative mt-1 inline-flex h-[56px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-brand-green px-6 text-[15.5px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(58,125,42,0.75)] transition-colors duration-300 hover:bg-brand-green-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-65 md:h-[48px] md:text-[14.5px]"
-                >
-                  {submitState !== "submitting" && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-full"
+                  <p className="flex items-center justify-center gap-1.5 pt-0.5 text-center text-[12px] text-[#52748c]">
+                    <Lock
+                      className="size-3.5 shrink-0 text-[#0ea5e9]"
+                      aria-hidden
                     />
-                  )}
-                  {submitState === "submitting" ? (
-                    <>
-                      <Loader2
-                        aria-hidden="true"
-                        className="relative size-5 animate-spin"
-                      />
-                      <span className="relative">Submitting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="relative">
-                        {segment === "b2b"
-                          ? "Request Engineering Consultation"
-                          : "Request Free Consultation"}
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="relative size-5 transition-transform duration-300 group-hover:translate-x-0.5"
-                      />
-                    </>
-                  )}
-                </button>
-
-                <div className="flex flex-col items-center gap-2 pt-1 text-center">
-                  <p className="flex items-center justify-center gap-1.5 text-[12px] text-[#52748c]">
-                    <Lock className="size-3.5 shrink-0 text-brand-green" aria-hidden />
                     <span>
-                      Your details are secure &amp; never shared. 24-hour response
-                      guaranteed.
+                      Your details are secure &amp; never shared. 24-hour
+                      response guaranteed.
                     </span>
                   </p>
-                  <p className="text-[12px] font-semibold text-[#153954]/80 md:hidden">
-                    500+ spaces · 25+ cities · Indoor AQI under 50
-                  </p>
-                </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
+                </motion.form>
+              )}
+            </AnimatePresence>
           </div>
         </SectionReveal>
       </div>

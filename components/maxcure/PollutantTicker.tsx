@@ -4,11 +4,10 @@ import { SectionReveal } from "@/components/maxcure/MaxCureMotion";
 
 const POLLUTANTS = [
   "Mould",
-  "odour",
+  "Odour",
   "VOCs",
   "Bacteria",
   "Viruses",
-  "Coronavirus",
   "Harmful Gases",
 ] as const;
 

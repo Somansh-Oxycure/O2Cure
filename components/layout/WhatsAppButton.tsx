@@ -2,16 +2,10 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { easings } from "@/components/motion/easings";
 
 export function WhatsAppButton() {
   const prefersReducedMotion = useReducedMotion();
-  const pathname = usePathname();
-
-  if (pathname === "/maxcure" || pathname?.startsWith("/maxcure/")) {
-    return null;
-  }
 
   // Entrance transition
   const entranceTransition = prefersReducedMotion
