@@ -547,6 +547,21 @@ export function MaxCureHero({
               />
             </svg>
           )}
+
+          {/* O2Cure unit front-panel logo badge (pixel-aligned to image/video frame) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[2.78%] -left-[4.92%] z-30 h-[102.78%] w-[107.18%] select-none"
+          >
+            <Image
+              src="/maxcure/O2CURE-Logo-No-Tagline.svg"
+              alt=""
+              width={1254}
+              height={1150}
+              priority
+              className="absolute top-[16.8%] left-[15.9%] h-[6.2%] w-auto -translate-y-1/2 object-contain opacity-[0.94] drop-shadow-[0_1px_2px_rgba(0,18,52,0.45)]"
+            />
+          </div>
         </motion.div>
       </div>
     </section>
