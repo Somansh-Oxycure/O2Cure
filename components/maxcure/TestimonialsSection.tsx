@@ -1,7 +1,14 @@
 "use client";
 
-import { Quote } from "lucide-react";
-import { useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 
 import { SectionReveal } from "@/components/maxcure/MaxCureMotion";
 import { formatBrandText } from "@/lib/brand";
@@ -86,6 +93,11 @@ const MAXCURE_TESTIMONIALS: readonly MaxCureTestimonial[] = [
   },
 ];
 
+const AUTO_SCROLL_SPEED_PX_PER_SEC = 38;
+const STEP_DISTANCE_PX = 380;
+const STEP_DURATION_MS = 360;
+const LOOP_COPIES = [0, 1, 2] as const;
+
 function ReviewCard({ item }: { item: MaxCureTestimonial }) {
   return (
     <article className="flex w-[300px] shrink-0 flex-col justify-between rounded-[20px] border border-[#dcecf8] bg-white p-6 shadow-[0_12px_30px_-16px_rgba(37,118,186,0.18)] transition-colors duration-200 hover:border-[#a8d4f2] sm:w-[340px] md:w-[370px] md:p-7">
@@ -109,11 +121,252 @@ function ReviewCard({ item }: { item: MaxCureTestimonial }) {
 }
 
 /**
- * Section 11: Simple rotating review cards displaying each client's quote,
- * name, and designation.
+ * Section 11: Interactive, infinite-loop review cards displaying each client's
+ * quote, name, and designation. Supports mouse drag, touch swipe, horizontal
+ * trackpad scroll, Prev/Next buttons, and gentle auto-rotation.
  */
 export function MaxCureTestimonials() {
-  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const isFocusWithinRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const isSteppingRef = useRef(false);
+  const stepRafRef = useRef<number | null>(null);
+  const dragStateRef = useRef({
+    pointerId: -1,
+    startX: 0,
+    startScrollLeft: 0,
+  });
+  const [isDragging, setIsDragging] = useState(false);
+
+  const normalizeLoop = useCallback((el: HTMLDivElement): number => {
+    const unitWidth = el.scrollWidth / 3;
+    if (unitWidth <= 0) return 0;
+
+    let delta = 0;
+    if (el.scrollLeft < unitWidth * 0.5) {
+      delta = unitWidth;
+    } else if (el.scrollLeft >= unitWidth * 1.5) {
+      delta = -unitWidth;
+    }
+
+    if (delta !== 0) {
+      el.scrollLeft += delta;
+      posRef.current += delta;
+    }
+
+    return delta;
+  }, []);
+
+  const cancelStep = useCallback(() => {
+    if (stepRafRef.current !== null) {
+      window.cancelAnimationFrame(stepRafRef.current);
+      stepRafRef.current = null;
+    }
+    isSteppingRef.current = false;
+  }, []);
+
+  const syncPositionFromDom = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    normalizeLoop(el);
+    posRef.current = el.scrollLeft;
+  }, [normalizeLoop]);
+
+  // Center the track on the middle copy so users can slide left or right immediately
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const initialize = () => {
+      const unitWidth = el.scrollWidth / 3;
+      if (unitWidth > 0) {
+        el.scrollLeft = unitWidth;
+        posRef.current = unitWidth;
+      }
+    };
+
+    initialize();
+
+    const handleResize = () => {
+      const unitWidth = el.scrollWidth / 3;
+      if (unitWidth <= 0) return;
+      if (el.scrollLeft < unitWidth * 0.5 || el.scrollLeft >= unitWidth * 1.5) {
+        normalizeLoop(el);
+      }
+      posRef.current = el.scrollLeft;
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelStep();
+    };
+  }, [normalizeLoop, cancelStep]);
+
+  // Gentle requestAnimationFrame auto-rotation
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - lastTime, 64) / 1000;
+      lastTime = now;
+
+      const el = scrollerRef.current;
+      if (
+        el &&
+        !isHoveredRef.current &&
+        !isFocusWithinRef.current &&
+        !isTouchingRef.current &&
+        !isDraggingRef.current &&
+        !isSteppingRef.current
+      ) {
+        const unitWidth = el.scrollWidth / 3;
+        if (unitWidth > 0) {
+          let nextPos = posRef.current + AUTO_SCROLL_SPEED_PX_PER_SEC * dt;
+          if (nextPos >= unitWidth * 1.5) {
+            nextPos -= unitWidth;
+          } else if (nextPos < unitWidth * 0.5) {
+            nextPos += unitWidth;
+          }
+          posRef.current = nextPos;
+          el.scrollLeft = nextPos;
+        }
+      } else if (el && !isSteppingRef.current) {
+        posRef.current = el.scrollLeft;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [prefersReducedMotion]);
+
+  const handleScroll = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const delta = normalizeLoop(el);
+    if (delta !== 0 && isDraggingRef.current) {
+      dragStateRef.current.startScrollLeft += delta;
+    }
+    if (
+      isHoveredRef.current ||
+      isFocusWithinRef.current ||
+      isTouchingRef.current ||
+      isDraggingRef.current
+    ) {
+      posRef.current = el.scrollLeft;
+    }
+  };
+
+  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    cancelStep();
+    isDraggingRef.current = true;
+    setIsDragging(true);
+    dragStateRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+    };
+    posRef.current = el.scrollLeft;
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (
+      !isDraggingRef.current ||
+      e.pointerId !== dragStateRef.current.pointerId
+    ) {
+      return;
+    }
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const dx = e.clientX - dragStateRef.current.startX;
+    el.scrollLeft = dragStateRef.current.startScrollLeft - dx;
+    const delta = normalizeLoop(el);
+    if (delta !== 0) {
+      dragStateRef.current.startScrollLeft += delta;
+    }
+    posRef.current = el.scrollLeft;
+  };
+
+  const endPointerDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (
+      !isDraggingRef.current ||
+      e.pointerId !== dragStateRef.current.pointerId
+    ) {
+      return;
+    }
+    const el = scrollerRef.current;
+    if (el && el.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId);
+    }
+    isDraggingRef.current = false;
+    setIsDragging(false);
+    syncPositionFromDom();
+  };
+
+  const stepBy = useCallback(
+    (direction: -1 | 1) => {
+      const el = scrollerRef.current;
+      if (!el) return;
+
+      cancelStep();
+      const unitWidth = el.scrollWidth / 3;
+      if (unitWidth <= 0) return;
+
+      normalizeLoop(el);
+      const startPos = el.scrollLeft;
+      const distance = direction * STEP_DISTANCE_PX;
+
+      if (prefersReducedMotion) {
+        el.scrollLeft = startPos + distance;
+        normalizeLoop(el);
+        posRef.current = el.scrollLeft;
+        return;
+      }
+
+      isSteppingRef.current = true;
+      const startTime = performance.now();
+
+      const animateStep = (now: number) => {
+        const progress = Math.min((now - startTime) / STEP_DURATION_MS, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentUnit = el.scrollWidth / 3;
+        let next = startPos + distance * eased;
+
+        if (currentUnit > 0) {
+          while (next < currentUnit * 0.5) next += currentUnit;
+          while (next >= currentUnit * 1.5) next -= currentUnit;
+        }
+
+        el.scrollLeft = next;
+        posRef.current = next;
+
+        if (progress < 1) {
+          stepRafRef.current = window.requestAnimationFrame(animateStep);
+        } else {
+          stepRafRef.current = null;
+          isSteppingRef.current = false;
+        }
+      };
+
+      stepRafRef.current = window.requestAnimationFrame(animateStep);
+    },
+    [cancelStep, normalizeLoop, prefersReducedMotion],
+  );
 
   return (
     <section
@@ -129,47 +382,89 @@ export function MaxCureTestimonials() {
               real spaces
             </span>
           </h2>
-
-
         </SectionReveal>
       </div>
 
       <SectionReveal delay={0.08} className="mt-8 md:mt-10">
         <div
-          className="relative w-full overflow-hidden py-2"
+          className="relative w-full"
           style={{
             maskImage:
               "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
             WebkitMaskImage:
               "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
           }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
         >
           <div
-            className="flex w-max items-stretch motion-reduce:animate-none"
-            style={{
-              animation: "marquee-left 55s linear infinite",
-              animationPlayState: isPaused ? "paused" : "running",
+            ref={scrollerRef}
+            onScroll={handleScroll}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={endPointerDrag}
+            onPointerCancel={endPointerDrag}
+            onMouseEnter={() => {
+              isHoveredRef.current = true;
             }}
+            onMouseLeave={() => {
+              isHoveredRef.current = false;
+              syncPositionFromDom();
+            }}
+            onFocus={() => {
+              isFocusWithinRef.current = true;
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                isFocusWithinRef.current = false;
+                syncPositionFromDom();
+              }
+            }}
+            onTouchStart={() => {
+              cancelStep();
+              isTouchingRef.current = true;
+            }}
+            onTouchEnd={() => {
+              isTouchingRef.current = false;
+              syncPositionFromDom();
+            }}
+            onTouchCancel={() => {
+              isTouchingRef.current = false;
+              syncPositionFromDom();
+            }}
+            className={`no-scrollbar flex w-full overflow-x-auto py-2 select-none ${
+              isDragging ? "cursor-grabbing" : "cursor-grab"
+            }`}
           >
-            <div className="flex shrink-0 items-stretch gap-4 pr-4 md:gap-5 md:pr-5">
-              {MAXCURE_TESTIMONIALS.map((item) => (
-                <ReviewCard key={item.id} item={item} />
-              ))}
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="flex shrink-0 items-stretch gap-4 pr-4 md:gap-5 md:pr-5"
-            >
-              {MAXCURE_TESTIMONIALS.map((item) => (
-                <ReviewCard key={`dup-${item.id}`} item={item} />
-              ))}
-            </div>
+            {LOOP_COPIES.map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy !== 1 ? true : undefined}
+                className="flex shrink-0 items-stretch gap-4 pr-4 md:gap-5 md:pr-5"
+              >
+                {MAXCURE_TESTIMONIALS.map((item) => (
+                  <ReviewCard key={`copy-${copy}-${item.id}`} item={item} />
+                ))}
+              </div>
+            ))}
           </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-center gap-2.5 px-[20px] md:mx-auto md:max-w-[1040px] md:px-6 lg:max-w-[1080px]">
+          <button
+            type="button"
+            aria-label="Previous review"
+            onClick={() => stepBy(-1)}
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#d6e9f7] bg-white text-[#153954] shadow-xs transition-all hover:border-[#1f7cc5]/50 hover:bg-[#f1f8fe] hover:text-[#1f7cc5] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7cc5]/40"
+          >
+            <ChevronLeft className="size-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next review"
+            onClick={() => stepBy(1)}
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#d6e9f7] bg-white text-[#153954] shadow-xs transition-all hover:border-[#1f7cc5]/50 hover:bg-[#f1f8fe] hover:text-[#1f7cc5] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7cc5]/40"
+          >
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </button>
         </div>
       </SectionReveal>
     </section>

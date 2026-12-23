@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * Top hubs (Delhi NCR, major metros) are listed first for quick access.
  */
 export const POPULAR_CITIES = [
-  "Delhi / NCR",
+  "Delhi",
   "Gurugram",
   "Noida",
   "Greater Noida",

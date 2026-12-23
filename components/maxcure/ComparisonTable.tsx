@@ -44,9 +44,9 @@ const COMPARISON_ROWS: readonly ComparisonRow[] = [
   },
   {
     feature: "Fresh air & CO₂",
-    maxCure: "yes",
+    maxCure: "Yes (with MAXCure Fresh & 365)",
     roomPurifiers: "no",
-    otherFreshAir: "Rarely",
+    otherFreshAir: "Yes",
   },
   {
     feature: "Air & surface treatment",
@@ -56,7 +56,7 @@ const COMPARISON_ROWS: readonly ComparisonRow[] = [
   },
   {
     feature: "Heating & cooling",
-    maxCure: "Optional",
+    maxCure: "Yes (with MAXCure 365)",
     roomPurifiers: "no",
     otherFreshAir: "Rarely",
   },

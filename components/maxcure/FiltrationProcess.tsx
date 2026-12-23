@@ -40,7 +40,7 @@ export function FiltrationProcess() {
       aria-label="Filtration process"
       className="relative z-0 w-full scroll-mt-[84px] overflow-hidden bg-white pt-[64px] pb-0 md:pt-16 lg:pt-20"
     >
-      <SectionReveal className="relative z-10 px-[22px] md:mx-auto md:max-w-[1040px] md:px-6 md:text-center lg:max-w-[1080px]">
+      <SectionReveal className="relative z-10 px-[22px] text-center md:mx-auto md:max-w-[1040px] md:px-6 lg:max-w-[1080px]">
         <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           Filtration{" "}
           <span className="inline-block bg-[#d6f5ff] px-[8px] py-[1px] text-[#153954]">

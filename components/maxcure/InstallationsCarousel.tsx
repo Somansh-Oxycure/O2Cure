@@ -77,7 +77,7 @@ export function InstallationsCarousel() {
       aria-label="MAXCure in action"
       className="relative w-full scroll-mt-[84px] overflow-hidden bg-white py-[56px] md:py-16 lg:py-20"
     >
-      <SectionReveal className="px-[22px] md:mx-auto md:max-w-[1040px] md:px-6 md:text-center lg:max-w-[1080px]">
+      <SectionReveal className="px-[22px] text-center md:mx-auto md:max-w-[1040px] md:px-6 lg:max-w-[1080px]">
         <h2 className="text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#153954] md:text-[34px] lg:text-[40px]">
           MAXCure in{" "}
           <span className="inline-block bg-[#d6f5ff] px-[8px] py-[1px] text-[#153954]">

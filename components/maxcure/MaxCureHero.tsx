@@ -49,7 +49,7 @@ const VARIANT_CONFIG: Record<MaxCureVariant, VariantVisualConfig> = {
     streamSecondary: "#38bdf8",
   },
   "365": {
-    treeSrc: "/maxcure/majestic-pine-tree-symbol-resilience-longevity.webp",
+    treeSrc: "/maxcure/hero-pine-tree-snow.webp",
     interiorSrc: "/maxcure/hero-maxcure-interior.webp",
     videoSrc: "/maxcure/365%20Maxcureee.mp4",
     tagline: "Year-round air purification with heating & cooling.",
@@ -118,7 +118,7 @@ export function MaxCureHero({
   }, [currentVariant, prefersReducedMotion]);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || currentVariant === "365") {
       setSeasonalWave(null);
       return;
     }
@@ -301,7 +301,9 @@ export function MaxCureHero({
         </div>
       </div>
 
-      {!prefersReducedMotion && <HeroSeasonalBreeze wave={seasonalWave} />}
+      {!prefersReducedMotion && (
+        <HeroSeasonalBreeze wave={seasonalWave} activeVariant={currentVariant} />
+      )}
 
       <motion.h1
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}

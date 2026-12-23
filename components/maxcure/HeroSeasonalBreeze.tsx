@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 import type { MaxCureVariant } from "@/components/maxcure/MaxCureHero";
 
-export type SeasonalParticleKind = "sakura" | "leaf" | "snow" | "crystal";
+export type SeasonalParticleKind = "sakura" | "leaf";
 
 export interface SeasonalParticleSpec {
   kind: SeasonalParticleKind;
@@ -42,16 +43,17 @@ const SAKURA_PALETTES: readonly [
   { from: "#f6d1de", mid: "#e592ae", to: "#cc6c8c" },
 ];
 
+// Bright sunlit foliage greens matched to the Fresh canopy tree asset
 const LEAF_PALETTES: readonly [
   { from: string; mid: string; to: string },
   { from: string; mid: string; to: string },
   { from: string; mid: string; to: string },
   { from: string; mid: string; to: string },
 ] = [
-  { from: "#fef08a", mid: "#f5b841", to: "#d97706" },
-  { from: "#fde68a", mid: "#f59e56", to: "#c96a2b" },
-  { from: "#e9f5b3", mid: "#c5d86d", to: "#7c9a3d" },
-  { from: "#fed7aa", mid: "#ea8c55", to: "#b8562b" },
+  { from: "#b8dc52", mid: "#7ea82b", to: "#4c6b17" }, // bright sunlit canopy green
+  { from: "#a4cc3f", mid: "#6c9122", to: "#425d14" }, // lush mid-canopy green
+  { from: "#c8e668", mid: "#8fb935", to: "#58781c" }, // fresh sunlit leaf tip
+  { from: "#95be35", mid: "#5d7d1e", to: "#3c5411" }, // rich vibrant foliage green
 ];
 
 function randRange(min: number, max: number): number {
@@ -99,9 +101,15 @@ function randomOrganicXFrames(
   const dir1 = Math.random() < 0.5 ? 1 : -1;
   const dir2 = Math.random() < 0.5 ? 1 : -1;
   const dir3 = Math.random() < 0.5 ? 1 : -1;
-  const x1 = Math.round(netDrift * 0.32 + randRange(meanderMin, meanderMax) * dir1);
-  const x2 = Math.round(netDrift * 0.68 + randRange(meanderMin, meanderMax) * dir2);
-  const x3 = Math.round(netDrift + randRange(meanderMin * 0.7, meanderMax * 0.9) * dir3);
+  const x1 = Math.round(
+    netDrift * 0.32 + randRange(meanderMin, meanderMax) * dir1,
+  );
+  const x2 = Math.round(
+    netDrift * 0.68 + randRange(meanderMin, meanderMax) * dir2,
+  );
+  const x3 = Math.round(
+    netDrift + randRange(meanderMin * 0.7, meanderMax * 0.9) * dir3,
+  );
   return ["0px", `${x1}px`, `${x2}px`, `${x3}px`];
 }
 
@@ -173,7 +181,7 @@ function generateSakuraWave(): SeasonalParticleSpec[] {
   });
 }
 
-function generateAutumnSummerWave(): SeasonalParticleSpec[] {
+function generateFreshLeafWave(): SeasonalParticleSpec[] {
   const count = 28;
   const slotWidth = 92 / count;
   const slots = shuffledIndices(count);
@@ -193,11 +201,9 @@ function generateAutumnSummerWave(): SeasonalParticleSpec[] {
           : Math.round(randRange(15, 20));
 
     const opacity =
-      blurPx === 1.2
-        ? Number(randRange(0.36, 0.46).toFixed(2))
-        : blurPx === 0.6
-          ? Number(randRange(0.38, 0.5).toFixed(2))
-          : Number(randRange(0.44, 0.58).toFixed(2));
+      blurPx > 0
+        ? Number(randRange(0.38, 0.52).toFixed(2))
+        : Number(randRange(0.42, 0.64).toFixed(2));
 
     const startRotate = Math.round(randRange(-60, 60));
     const rotDirection = Math.random() < 0.5 ? 1 : -1;
@@ -230,100 +236,11 @@ function generateAutumnSummerWave(): SeasonalParticleSpec[] {
   });
 }
 
-function generateWinterWave(): SeasonalParticleSpec[] {
-  const count = 42;
-  const crystalCount = 6;
-  const slotWidth = 92 / count;
-  const slots = shuffledIndices(count);
-  const crystalPositions = new Set(shuffledIndices(count).slice(0, crystalCount));
-
-  return Array.from({ length: count }, (_, idx) => {
-    const slot = slots[idx];
-    const startLeft = `${(3 + slot * slotWidth + randRange(0.15, Math.max(0.35, slotWidth - 0.15))).toFixed(1)}%`;
-    const isCrystal = crystalPositions.has(idx);
-
-    if (isCrystal) {
-      const startRotate = Math.round(randRange(0, 90));
-      const rotDirection = Math.random() < 0.5 ? 1 : -1;
-      const totalRot = Math.round(randRange(85, 190)) * rotDirection;
-
-      return {
-        kind: "crystal",
-        startLeft,
-        startTop: randomStartTop(),
-        xFrames: randomOrganicXFrames(12, 34),
-        yFrames: ["0vh", "36vh", "74vh", "114vh"],
-        xTimes: randomTimes(0.22, 0.44, 0.56, 0.8),
-        yTimes: randomTimes(0.28, 0.4, 0.62, 0.76),
-        size: Math.round(randRange(17, 23)),
-        startRotate,
-        rotFrames: [
-          startRotate,
-          startRotate + Math.round(totalRot * randRange(0.26, 0.42)),
-          startRotate + Math.round(totalRot * randRange(0.58, 0.78)),
-          startRotate + totalRot,
-        ],
-        scaleXFrames: [1, 0.92, 1, 0.94],
-        delay: randomDelay(idx, count),
-        duration: Number(randRange(8.5, 14.5).toFixed(2)),
-        opacity: Number(randRange(0.8, 0.96).toFixed(2)),
-        blurPx: 0,
-        paletteIndex: 0,
-        shapeVariant: 0,
-      };
-    }
-
-    const blurRoll = Math.random();
-    const blurPx = blurRoll < 0.2 ? 1.2 : blurRoll < 0.52 ? 0.6 : 0;
-
-    const size =
-      blurPx === 1.2
-        ? Math.round(randRange(14, 18))
-        : blurPx === 0.6
-          ? Math.round(randRange(11, 15))
-          : Math.round(randRange(10, 14));
-
-    const opacity =
-      blurPx > 0
-        ? Number(randRange(0.62, 0.85).toFixed(2))
-        : Number(randRange(0.78, 0.98).toFixed(2));
-
-    const startRotate = Math.round(randRange(0, 90));
-    const rotDirection = Math.random() < 0.5 ? 1 : -1;
-    const totalRot = Math.round(randRange(35, 110)) * rotDirection;
-
-    return {
-      kind: "snow",
-      startLeft,
-      startTop: randomStartTop(),
-      xFrames: randomOrganicXFrames(10, 32),
-      yFrames: ["0vh", "36vh", "74vh", "114vh"],
-      xTimes: randomTimes(0.22, 0.44, 0.56, 0.8),
-      yTimes: randomTimes(0.28, 0.4, 0.62, 0.76),
-      size,
-      startRotate,
-      rotFrames: [
-        startRotate,
-        startRotate + Math.round(totalRot * randRange(0.28, 0.44)),
-        startRotate + Math.round(totalRot * randRange(0.6, 0.8)),
-        startRotate + totalRot,
-      ],
-      scaleXFrames: [1, 1, 1, 1],
-      delay: randomDelay(idx, count),
-      duration: Number(randRange(7.0, 14.5).toFixed(2)),
-      opacity,
-      blurPx,
-      paletteIndex: 0,
-      shapeVariant: (Math.random() < 0.5 ? 0 : 1) as 0 | 1,
-    };
-  });
-}
-
 export function generateSeasonalWave(
   variant: MaxCureVariant,
 ): SeasonalParticleSpec[] {
-  if (variant === "Fresh") return generateAutumnSummerWave();
-  if (variant === "365") return generateWinterWave();
+  if (variant === "Fresh") return generateFreshLeafWave();
+  if (variant === "365") return [];
   return generateSakuraWave();
 }
 
@@ -380,7 +297,7 @@ function CherryBlossomPetal({
   );
 }
 
-function AutumnSummerLeaf({
+function FreshGreenLeaf({
   gradId,
   paletteIndex,
   shapeVariant,
@@ -402,7 +319,7 @@ function AutumnSummerLeaf({
       </defs>
       {shapeVariant === 0 ? (
         <>
-          {/* Slender willow/birch leaf */}
+          {/* Slender sunlit foliage leaf */}
           <path
             d="M13.2 2.4C8.4 5.2 5.4 10.6 6.2 16.1C6.5 18.1 7.6 19.6 8.8 20.5L7.4 22.1"
             stroke={palette.to}
@@ -416,7 +333,7 @@ function AutumnSummerLeaf({
           />
           <path
             d="M13.1 5.4C11.9 9.5 11.4 14 11.7 19.2M12.1 10.4L14.8 8.7M11.8 13.7L9.5 12.1M11.7 16.2L14.4 14.5"
-            stroke="#fffbeb"
+            stroke="#f3fce2"
             strokeOpacity="0.45"
             strokeWidth="0.8"
             strokeLinecap="round"
@@ -424,14 +341,14 @@ function AutumnSummerLeaf({
         </>
       ) : (
         <>
-          {/* Soft organic 3-lobed warm autumn leaf */}
+          {/* Soft organic 3-lobed fresh green leaf */}
           <path
             d="M12 2.4C10.4 4.8 9.6 6.9 9.8 8.9C7.6 7.4 5.2 7.5 3.6 8.8C4.8 11.2 6.8 13.1 9.2 14.2C8.3 15.4 8.2 16.8 9.2 17.9C10.2 17.5 11.1 16.8 11.8 16L11.7 21.3C12 21.4 12.3 21.4 12.6 21.3L12.5 16C13.2 16.8 14.1 17.5 15.1 17.9C16.1 16.8 16 15.4 15.1 14.2C17.5 13.1 19.5 11.2 20.7 8.8C19.1 7.5 16.7 7.4 14.5 8.9C14.7 6.9 13.9 4.8 12 2.4Z"
             fill={`url(#${gradId})`}
           />
           <path
             d="M12.1 5.6V15.6M12.1 12.6L8.2 10.3M12.1 12.6L16 10.3"
-            stroke="#fffbeb"
+            stroke="#f3fce2"
             strokeOpacity="0.45"
             strokeWidth="0.8"
             strokeLinecap="round"
@@ -442,203 +359,515 @@ function AutumnSummerLeaf({
   );
 }
 
-function SnowFlake({ shapeVariant }: { shapeVariant: 0 | 1 }) {
-  if (shapeVariant === 0) {
-    const arms = [0, 60, 120, 180, 240, 300];
-    return (
-      <svg viewBox="0 0 24 24" fill="none" className="size-full">
-        <g stroke="#ffffff" strokeWidth="1.35" strokeLinecap="round">
-          {arms.map((angle) => (
-            <g key={angle} transform={`rotate(${angle} 12 12)`}>
-              <line x1="12" y1="12" x2="12" y2="2.8" />
-              <path d="M12 6.6L9.7 4.9M12 6.6L14.3 4.9" />
-            </g>
-          ))}
-        </g>
-        <polygon points="12,9.8 13.8,12 12,14.2 10.2,12" fill="#ffffff" />
-      </svg>
+interface SnowParticle {
+  x: number;
+  y: number;
+  radius: number;
+  vy: number;
+  baseOpacity: number;
+  freq1: number;
+  amp1: number;
+  phase1: number;
+  freq2: number;
+  amp2: number;
+  phase2: number;
+  breathFreq: number;
+  breathPhase: number;
+  age: number;
+  fadeInDur: number;
+}
+
+interface CrystalParticle {
+  x: number;
+  y: number;
+  radius: number;
+  vy: number;
+  baseOpacity: number;
+  rotation: number;
+  rotSpeed: number;
+  freq: number;
+  amp: number;
+  phase: number;
+  age: number;
+  fadeInDur: number;
+}
+
+function createSnowParticle(
+  width: number,
+  height: number,
+  initial: boolean,
+): SnowParticle {
+  const depthRoll = Math.random();
+  let radius: number;
+  let vy: number;
+  let baseOpacity: number;
+
+  if (depthRoll < 0.4) {
+    // Far background flakes
+    radius = randRange(2.8, 4.0);
+    vy = randRange(18, 30);
+    baseOpacity = randRange(0.65, 0.82);
+  } else if (depthRoll < 0.85) {
+    // Midground natural flakes
+    radius = randRange(4.2, 6.4);
+    vy = randRange(30, 50);
+    baseOpacity = randRange(0.82, 0.98);
+  } else {
+    // Near foreground soft bokeh flakes (~15%)
+    radius = randRange(6.8, 9.5);
+    vy = randRange(46, 66);
+    baseOpacity = randRange(0.5, 0.7);
+  }
+
+  return {
+    x: randRange(-12, width + 12),
+    y: initial ? randRange(0, height * 0.95) : randRange(-26, -8),
+    radius,
+    vy,
+    baseOpacity,
+    freq1: randRange(0.45, 1.05),
+    amp1: randRange(8, 22),
+    phase1: randRange(0, Math.PI * 2),
+    freq2: randRange(0.9, 1.8),
+    amp2: randRange(3, 9),
+    phase2: randRange(0, Math.PI * 2),
+    breathFreq: randRange(0.6, 1.3),
+    breathPhase: randRange(0, Math.PI * 2),
+    age: initial ? 0 : 10,
+    fadeInDur: randRange(0.35, 0.75),
+  };
+}
+
+function createCrystalParticle(
+  width: number,
+  height: number,
+  slot: 0 | 1,
+  initial: boolean,
+): CrystalParticle {
+  const minX = slot === 0 ? width * 0.12 : width * 0.56;
+  const maxX = slot === 0 ? width * 0.42 : width * 0.88;
+  return {
+    x: randRange(minX, maxX),
+    y: initial
+      ? slot === 0
+        ? randRange(height * 0.1, height * 0.38)
+        : randRange(height * 0.24, height * 0.62)
+      : randRange(-36, -16),
+    radius: randRange(11, 14),
+    vy: randRange(20, 30),
+    baseOpacity: randRange(0.8, 0.95),
+    rotation: randRange(0, Math.PI * 2),
+    rotSpeed: randRange(0.18, 0.34) * (Math.random() < 0.5 ? 1 : -1),
+    freq: randRange(0.38, 0.68),
+    amp: randRange(12, 24),
+    phase: randRange(0, Math.PI * 2),
+    age: initial ? 0 : 10,
+    fadeInDur: randRange(0.35, 0.75),
+  };
+}
+
+function drawFeatheredFlake(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  radius: number,
+  alpha: number,
+) {
+  if (alpha <= 0.01) return;
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // Soft frosty sky-mist contrast halo for visibility over light sky gradients
+  const haloRadius = radius * 1.55;
+  const haloGrad = ctx.createRadialGradient(x, y, 0, x, y, haloRadius);
+  haloGrad.addColorStop(0, "rgba(48, 118, 186, 0.30)");
+  haloGrad.addColorStop(0.52, "rgba(92, 160, 224, 0.14)");
+  haloGrad.addColorStop(1, "rgba(92, 160, 224, 0)");
+  ctx.fillStyle = haloGrad;
+  ctx.beginPath();
+  ctx.arc(x, y, haloRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Pure-white feathered snow body
+  const bodyGrad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  bodyGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+  bodyGrad.addColorStop(0.52, "rgba(255, 255, 255, 0.96)");
+  bodyGrad.addColorStop(0.78, "rgba(255, 255, 255, 0.45)");
+  bodyGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFrostedCrystal(
+  ctx: CanvasRenderingContext2D,
+  crystal: CrystalParticle,
+  alpha: number,
+) {
+  if (alpha <= 0.01) return;
+
+  const { x, y, radius, rotation } = crystal;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.globalAlpha = alpha;
+
+  // Soft frosty contrast halo behind crystal
+  const haloRadius = radius * 1.25;
+  const haloGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, haloRadius);
+  haloGrad.addColorStop(0, "rgba(40, 108, 176, 0.32)");
+  haloGrad.addColorStop(0.58, "rgba(64, 134, 200, 0.14)");
+  haloGrad.addColorStop(1, "rgba(64, 134, 200, 0)");
+  ctx.fillStyle = haloGrad;
+  ctx.beginPath();
+  ctx.arc(0, 0, haloRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bright white soft center glow
+  const coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 0.45);
+  coreGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+  coreGrad.addColorStop(0.6, "rgba(255, 255, 255, 0.55)");
+  coreGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = coreGrad;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * 0.45, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp 6-fold white crystalline arms with double V-branches
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.98)";
+  ctx.lineWidth = 1.35;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+
+  const b1 = radius * 0.54;
+  const b1Len = radius * 0.24;
+  const b2 = radius * 0.78;
+  const b2Len = radius * 0.17;
+
+  for (let i = 0; i < 6; i += 1) {
+    ctx.save();
+    ctx.rotate((i * Math.PI) / 3);
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -radius);
+    ctx.moveTo(0, -b1);
+    ctx.lineTo(-b1Len, -b1 - b1Len * 0.75);
+    ctx.moveTo(0, -b1);
+    ctx.lineTo(b1Len, -b1 - b1Len * 0.75);
+    ctx.moveTo(0, -b2);
+    ctx.lineTo(-b2Len, -b2 - b2Len * 0.72);
+    ctx.moveTo(0, -b2);
+    ctx.lineTo(b2Len, -b2 - b2Len * 0.72);
+    ctx.restore();
+  }
+
+  ctx.stroke();
+  ctx.restore();
+}
+
+function WinterSnowfallCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId: number | null = null;
+    let isVisible = true;
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    let flakes: SnowParticle[] = [];
+    let crystals: CrystalParticle[] = [];
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const nextWidth = rect.width || canvas.parentElement?.clientWidth || 0;
+      const nextHeight = rect.height || canvas.parentElement?.clientHeight || 0;
+      if (nextWidth === 0 || nextHeight === 0) return;
+
+      const prevWidth = width;
+      const prevHeight = height;
+      width = nextWidth;
+      height = nextHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (flakes.length === 0) {
+        flakes = Array.from({ length: 52 }, () =>
+          createSnowParticle(width, height, true),
+        );
+        crystals = [
+          createCrystalParticle(width, height, 0, true),
+          createCrystalParticle(width, height, 1, true),
+        ];
+      } else if (prevWidth > 0 && prevHeight > 0) {
+        const sx = width / prevWidth;
+        const sy = height / prevHeight;
+        for (const f of flakes) {
+          f.x *= sx;
+          f.y *= sy;
+        }
+        for (const c of crystals) {
+          c.x *= sx;
+          c.y *= sy;
+        }
+      }
+    };
+
+    const verticalEdgeFade = (y: number): number => {
+      if (height <= 0) return 1;
+      const ratio = y / height;
+      if (ratio < 0) return 0;
+      if (ratio < 0.08) return ratio / 0.08;
+      if (ratio > 0.88) return Math.max(0, (1 - ratio) / 0.12);
+      return 1;
+    };
+
+    const renderFrame = (now: number) => {
+      rafId = null;
+      if (!isVisible) return;
+
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      elapsed += dt;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const sharedBreeze = Math.sin(elapsed * 0.25) * 8;
+
+      for (let i = 0; i < flakes.length; i += 1) {
+        const f = flakes[i];
+        f.age += dt;
+        const flutter =
+          Math.sin(elapsed * f.freq1 + f.phase1) * f.amp1 +
+          Math.cos(elapsed * f.freq2 + f.phase2) * f.amp2;
+        const breath = 0.88 + 0.12 * Math.sin(elapsed * f.breathFreq + f.breathPhase);
+
+        f.x += (sharedBreeze + flutter) * dt;
+        f.y += f.vy * breath * dt;
+
+        if (f.x < -24) f.x = width + 20;
+        else if (f.x > width + 24) f.x = -20;
+
+        if (f.y > height + 20) {
+          flakes[i] = createSnowParticle(width, height, false);
+          continue;
+        }
+
+        const entryFade = Math.min(1, f.age / f.fadeInDur);
+        const alpha = f.baseOpacity * verticalEdgeFade(f.y) * entryFade;
+        drawFeatheredFlake(ctx, f.x, f.y, f.radius, alpha);
+      }
+
+      for (let i = 0; i < crystals.length; i += 1) {
+        const c = crystals[i];
+        c.age += dt;
+        const drift = Math.sin(elapsed * c.freq + c.phase) * c.amp;
+
+        c.x += (sharedBreeze * 0.65 + drift) * dt;
+        c.y += c.vy * dt;
+        c.rotation += c.rotSpeed * dt;
+
+        if (c.x < -24) c.x = width + 20;
+        else if (c.x > width + 24) c.x = -20;
+
+        if (c.y > height + 28) {
+          crystals[i] = createCrystalParticle(width, height, i as 0 | 1, false);
+          continue;
+        }
+
+        const entryFade = Math.min(1, c.age / c.fadeInDur);
+        const alpha = c.baseOpacity * verticalEdgeFade(c.y) * entryFade;
+        drawFrostedCrystal(ctx, c, alpha);
+      }
+
+      rafId = window.requestAnimationFrame(renderFrame);
+    };
+
+    const startLoop = () => {
+      if (rafId !== null || !isVisible) return;
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(renderFrame);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    resize();
+    startLoop();
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        isVisible = visible;
+        if (visible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0 },
     );
-  }
+    intersectionObserver.observe(canvas);
 
-  const primaryArms = [0, 90, 180, 270];
-  const diagonalArms = [45, 135, 225, 315];
+    return () => {
+      stopLoop();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+    };
+  }, []);
 
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-full">
-      <g stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round">
-        {primaryArms.map((angle) => (
-          <line
-            key={angle}
-            x1="12"
-            y1="12"
-            x2="12"
-            y2="2.6"
-            transform={`rotate(${angle} 12 12)`}
-          />
-        ))}
-        {diagonalArms.map((angle) => (
-          <line
-            key={angle}
-            x1="12"
-            y1="12"
-            x2="12"
-            y2="5.6"
-            transform={`rotate(${angle} 12 12)`}
-          />
-        ))}
-      </g>
-      <polygon
-        points="12,7.8 13.1,10.9 16.2,12 13.1,13.1 12,16.2 10.9,13.1 7.8,12 10.9,10.9"
-        fill="#ffffff"
-      />
-    </svg>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 size-full"
+    />
   );
 }
 
-function IceCrystal({ gradId }: { gradId: string }) {
-  const arms = [0, 60, 120, 180, 240, 300];
-
+export function HeroSeasonalBreeze({
+  wave,
+  activeVariant,
+}: {
+  wave: SeasonalWave | null;
+  activeVariant: MaxCureVariant;
+}) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-full">
-      <defs>
-        <linearGradient id={gradId} x1="15%" y1="10%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="65%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#f0f7ff" />
-        </linearGradient>
-      </defs>
-      <g stroke={`url(#${gradId})`} strokeWidth="1.3" strokeLinecap="round">
-        {arms.map((angle) => (
-          <g key={angle} transform={`rotate(${angle} 12 12)`}>
-            <line x1="12" y1="12" x2="12" y2="2.6" />
-            <path d="M12 5.9L9.8 4.4M12 5.9L14.2 4.4" />
-            <path d="M12 8.7L10.3 7.5M12 8.7L13.7 7.5" />
-          </g>
-        ))}
-        <polygon
-          points="12,9.7 14,10.85 14,13.15 12,14.3 10,13.15 10,10.85"
-          fill="#ffffff"
-          fillOpacity="0.8"
-        />
-      </g>
-    </svg>
-  );
-}
+    <>
+      <AnimatePresence>
+        {wave !== null && wave.particles.length > 0 && (
+          <motion.div
+            key={`seasonal-wave-${wave.key}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 overflow-hidden select-none"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: 0.45, ease: "easeOut" },
+            }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.65, ease: "easeOut" },
+            }}
+          >
+            {wave.particles.map((p, idx) => {
+              const gradId = `seasonal-grad-${wave.key}-${idx}`;
+              return (
+                <motion.span
+                  key={`${p.kind}-${wave.key}-${idx}`}
+                  className="absolute block"
+                  style={{
+                    left: p.startLeft,
+                    top: p.startTop,
+                    width: p.size,
+                    height: p.size,
+                    filter: p.blurPx > 0 ? `blur(${p.blurPx}px)` : undefined,
+                  }}
+                  initial={{
+                    opacity: 0,
+                    x: p.xFrames[0],
+                    y: p.yFrames[0],
+                    rotate: p.startRotate,
+                    scaleX: p.scaleXFrames[0],
+                  }}
+                  animate={{
+                    opacity: [0, p.opacity, p.opacity, 0],
+                    x: p.xFrames,
+                    y: p.yFrames,
+                    rotate: p.rotFrames,
+                    scaleX: p.scaleXFrames,
+                  }}
+                  transition={{
+                    opacity: {
+                      duration: p.duration,
+                      delay: p.delay,
+                      times: [0, 0.1, 0.86, 1],
+                      ease: "linear",
+                    },
+                    x: {
+                      duration: p.duration,
+                      delay: p.delay,
+                      times: p.xTimes,
+                      ease: "linear",
+                    },
+                    y: {
+                      duration: p.duration,
+                      delay: p.delay,
+                      times: p.yTimes,
+                      ease: "linear",
+                    },
+                    rotate: {
+                      duration: p.duration,
+                      delay: p.delay,
+                      times: p.xTimes,
+                      ease: "linear",
+                    },
+                    scaleX: {
+                      duration: p.duration,
+                      delay: p.delay,
+                      times: p.xTimes,
+                      ease: "linear",
+                    },
+                  }}
+                >
+                  {p.kind === "sakura" && (
+                    <CherryBlossomPetal
+                      gradId={gradId}
+                      paletteIndex={p.paletteIndex}
+                      shapeVariant={p.shapeVariant}
+                    />
+                  )}
+                  {p.kind === "leaf" && (
+                    <FreshGreenLeaf
+                      gradId={gradId}
+                      paletteIndex={p.paletteIndex}
+                      shapeVariant={p.shapeVariant}
+                    />
+                  )}
+                </motion.span>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-function buildParticleFilter(p: SeasonalParticleSpec): string | undefined {
-  const filters: string[] = [];
-  if (p.blurPx > 0) {
-    filters.push(`blur(${p.blurPx}px)`);
-  }
-  if (p.kind === "snow") {
-    if (p.blurPx === 0) {
-      filters.push("drop-shadow(0 0 2px rgba(24, 78, 128, 0.34))");
-      filters.push("drop-shadow(0 1px 2px rgba(21, 57, 84, 0.28))");
-    } else {
-      filters.push("drop-shadow(0 0 2px rgba(24, 78, 128, 0.24))");
-    }
-  } else if (p.kind === "crystal") {
-    filters.push("drop-shadow(0 0 2.5px rgba(24, 78, 128, 0.38))");
-    filters.push("drop-shadow(0 1px 2.5px rgba(21, 57, 84, 0.30))");
-  }
-  return filters.length > 0 ? filters.join(" ") : undefined;
-}
-
-export function HeroSeasonalBreeze({ wave }: { wave: SeasonalWave | null }) {
-  return (
-    <AnimatePresence>
-      {wave !== null && (
-        <motion.div
-          key={`seasonal-wave-${wave.key}`}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 overflow-hidden select-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.45, ease: "easeOut" } }}
-          exit={{ opacity: 0, transition: { duration: 0.65, ease: "easeOut" } }}
-        >
-          {wave.particles.map((p, idx) => {
-            const gradId = `seasonal-grad-${wave.key}-${idx}`;
-            return (
-              <motion.span
-                key={`${p.kind}-${wave.key}-${idx}`}
-                className="absolute block"
-                style={{
-                  left: p.startLeft,
-                  top: p.startTop,
-                  width: p.size,
-                  height: p.size,
-                  filter: buildParticleFilter(p),
-                }}
-                initial={{
-                  opacity: 0,
-                  x: p.xFrames[0],
-                  y: p.yFrames[0],
-                  rotate: p.startRotate,
-                  scaleX: p.scaleXFrames[0],
-                }}
-                animate={{
-                  opacity: [0, p.opacity, p.opacity, 0],
-                  x: p.xFrames,
-                  y: p.yFrames,
-                  rotate: p.rotFrames,
-                  scaleX: p.scaleXFrames,
-                }}
-                transition={{
-                  opacity: {
-                    duration: p.duration,
-                    delay: p.delay,
-                    times: [0, 0.1, 0.86, 1],
-                    ease: "linear",
-                  },
-                  x: {
-                    duration: p.duration,
-                    delay: p.delay,
-                    times: p.xTimes,
-                    ease: "linear",
-                  },
-                  y: {
-                    duration: p.duration,
-                    delay: p.delay,
-                    times: p.yTimes,
-                    ease: "linear",
-                  },
-                  rotate: {
-                    duration: p.duration,
-                    delay: p.delay,
-                    times: p.xTimes,
-                    ease: "linear",
-                  },
-                  scaleX: {
-                    duration: p.duration,
-                    delay: p.delay,
-                    times: p.xTimes,
-                    ease: "linear",
-                  },
-                }}
-              >
-                {p.kind === "sakura" && (
-                  <CherryBlossomPetal
-                    gradId={gradId}
-                    paletteIndex={p.paletteIndex}
-                    shapeVariant={p.shapeVariant}
-                  />
-                )}
-                {p.kind === "leaf" && (
-                  <AutumnSummerLeaf
-                    gradId={gradId}
-                    paletteIndex={p.paletteIndex}
-                    shapeVariant={p.shapeVariant}
-                  />
-                )}
-                {p.kind === "snow" && (
-                  <SnowFlake shapeVariant={p.shapeVariant} />
-                )}
-                {p.kind === "crystal" && <IceCrystal gradId={gradId} />}
-              </motion.span>
-            );
-          })}
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <AnimatePresence>
+        {activeVariant === "365" && (
+          <motion.div
+            key="winter-snowfall"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: 0.5, ease: "easeOut" },
+            }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.7, ease: "easeOut" },
+            }}
+            className="pointer-events-none absolute inset-0 z-20 overflow-hidden select-none"
+          >
+            <WinterSnowfallCanvas />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

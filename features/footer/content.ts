@@ -146,18 +146,6 @@ export const footerContent: FooterContent = {
   },
   socialLinks: [
     {
-      id: "social-facebook",
-      label: "Facebook",
-      href: "https://www.facebook.com/o2cure",
-      platform: "facebook",
-    },
-    {
-      id: "social-x",
-      label: "X (Twitter)",
-      href: "https://x.com/cure_o2",
-      platform: "x",
-    },
-    {
       id: "social-instagram",
       label: "Instagram",
       href: "https://www.instagram.com/o2_cure/",
@@ -168,6 +156,18 @@ export const footerContent: FooterContent = {
       label: "YouTube",
       href: "https://www.youtube.com/channel/UC8vNYiYmzdapnOIflSIELtA",
       platform: "youtube",
+    },
+    {
+      id: "social-facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/o2cure",
+      platform: "facebook",
+    },
+    {
+      id: "social-x",
+      label: "X (Twitter)",
+      href: "https://x.com/cure_o2",
+      platform: "x",
     },
     {
       id: "social-linkedin",

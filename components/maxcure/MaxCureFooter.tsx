@@ -99,7 +99,7 @@ export function MaxCureFooter() {
                 repeat: Infinity,
               }
           }
-          className="mt-9 origin-center text-center text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#3e879d] opacity-55 md:mt-10 md:text-[38px] lg:text-[44px]"
+          className="mt-9 origin-left text-left text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#3e879d] opacity-55 md:mt-10 md:origin-center md:text-center md:text-[38px] lg:text-[44px]"
         >
           Take a Deep
           <span className="block md:ml-3 md:inline">
