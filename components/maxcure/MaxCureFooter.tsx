@@ -86,22 +86,22 @@ export function MaxCureFooter() {
             prefersReducedMotion
               ? undefined
               : {
-                  opacity: [0.5, 0.8, 0.5],
-                  scale: [1, 1.015, 1],
-                }
+                opacity: [0.5, 0.8, 0.5],
+                scale: [1, 1.015, 1],
+              }
           }
           transition={
             prefersReducedMotion
               ? undefined
               : {
-                  duration: 4.8,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                }
+                duration: 4.8,
+                ease: "easeInOut",
+                repeat: Infinity,
+              }
           }
           className="mt-9 origin-center text-center text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#3e879d] opacity-55 md:mt-10 md:text-[38px] lg:text-[44px]"
         >
-          Take a deep
+          Take a Deep
           <span className="block md:ml-3 md:inline">
             Breath{" "}
             <span

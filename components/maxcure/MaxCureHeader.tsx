@@ -118,8 +118,8 @@ export function MaxCureHeader() {
           onClick={(e) => handleScrollToHash(e, "#configure-maxcure")}
           className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#087fc7] px-[18px] py-[11px] text-[12px] font-medium leading-[1.65] text-white whitespace-nowrap transition-colors hover:bg-[#076fb0] active:scale-[0.98] md:px-[18px] md:py-[8px] md:text-[12.5px]"
         >
-          <span className="sm:hidden">Free consultation ↗</span>
-          <span className="hidden sm:inline">Book a free consultation ↗</span>
+          <span className="sm:hidden">Free consultation</span>
+          <span className="hidden sm:inline">Book a free consultation</span>
         </a>
 
         <motion.span

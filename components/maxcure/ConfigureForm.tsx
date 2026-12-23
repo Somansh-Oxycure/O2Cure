@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowRight,
   Building2,
   Check,
   CheckCircle2,
@@ -1004,17 +1003,11 @@ export function ConfigureForm({ syncedVariant }: ConfigureFormProps) {
                         <span className="relative">Submitting...</span>
                       </>
                     ) : (
-                      <>
-                        <span className="relative">
-                          {segment === "b2b"
-                            ? "Request Engineering Consultation"
-                            : "Request Free Consultation"}
-                        </span>
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="relative size-5 transition-transform duration-300 group-hover:translate-x-0.5"
-                        />
-                      </>
+                      <span className="relative">
+                        {segment === "b2b"
+                          ? "Request Engineering Consultation"
+                          : "Request Free Consultation"}
+                      </span>
                     )}
                   </button>
 
